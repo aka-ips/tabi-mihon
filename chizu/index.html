@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#58c4fa">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="x-dns-prefetch-control" content="off">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src data: https://tile.openstreetmap.org; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>浅草さんぽ｜出かけよう＆当てよう</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="vendor/leaflet.css">
+<link rel="stylesheet" href="style.css">
+<script src="vendor/leaflet.js" defer></script>
+<script src="artwork.js" defer></script>
+<script src="travelers.js" defer></script>
+<script src="town.js" defer></script>
+<script src="places.js" defer></script>
+<script src="atlas.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<main id="trip" data-view="real">
+  <header>
+    <svg id="sky" aria-hidden="true" preserveAspectRatio="none"></svg>
+    <h1>
+      <span class="sr">浅草さんぽ</span>
+      <svg viewBox="-60 -15 672 142" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <defs>
+          <g id="letters">
+            <path transform="rotate(-6 49 50)" d="M10 9l12 9M5 36l12 7M7 87l14-22M36 24l50-4M35 44l54-6M33 63l59-8M54 5q1 52 31 83 7 6 9-12M79 4l6 4M78 65Q61 86 33 92"/>
+            <path transform="translate(108 4) rotate(4 50 50)" d="M8 13l84-1M32 3l1 18M68 2l-1 19M21 30l58-1-1 32-56 1-1-32M24 46l52-1M7 79l86-2M50 63l1 33"/>
+            <g id="kana"><path transform="translate(212 -1) rotate(-4 50 50)" d="M12 36q39-1 75-13M45 10q9 25 29 49-25-7-35-4M20 61Q7 90 69 88"/>
+            <path transform="translate(312 6) rotate(4 50 50)" d="M44 8Q18 58 7 85Q38 30 47 55C51 68 40 89 61 87Q80 86 90 59"/>
+            <path transform="translate(417 0) rotate(-5 50 50)" d="M15 17Q7 48 14 84L23 67M39 35L86 30M64 14L68 73C68 94 30 90 39 72Q49 54 89 77"/></g>
+          </g>
+          <circle id="maru" cx="510" cy="8" r="10"/>
+        </defs>
+        <g stroke="white" stroke-width="29"><use href="#letters"/><use href="#maru"/></g>
+        <use href="#letters" stroke="#103e5c" stroke-width="10.8"/><g stroke="#103e5c" stroke-width="14"><use href="#kana"/></g>
+        <use href="#maru" stroke="#ff6546" stroke-width="8" fill="white"/>
+        <path d="M-15 26l-15-24q-5-7-11 0t3 13zM-20 43l-27-6q-8-1-7 7t10 6zM-15 62l-18 9q-6 4-1 8t9-4z" stroke="#fff" stroke-width="9" fill="#ffca27" paint-order="stroke"/>
+        <path d="M495 109q38-5 44-23c8-24-29-17-14-4q19 14 45-26" stroke="white" stroke-width="5" stroke-dasharray="6 10"/>
+        <g transform="translate(532 5) rotate(-7 30 30)">
+          <path d="M0 13 65 0 42 54 24 33 12 41 14 23Z" fill="white" stroke="white" stroke-width="6"/>
+          <path d="M0 13 65 0 14 24Z" fill="#fff6d8"/><path d="M14 24 65 0 12 41Z" fill="#6faacc"/><path d="M12 41 22 28 36 30Z" fill="#2d739c"/><path d="M22 28 65 0 42 54Z" fill="white"/>
+        </g>
+      </svg>
+    </h1>
+    <div class="switch" role="group" aria-label="地図の切り替え">
+      <button id="picture" type="button" aria-pressed="false">絵の地図</button>
+      <button id="real" type="button" aria-pressed="true" disabled>本物の地図</button>
+    </div>
+  </header>
+  <section id="stage" aria-label="浅草の地図">
+    <div id="atlas">
+      <div id="street-map" role="region" aria-label="浅草の地図。矢印キーで移動、プラスとマイナスで拡大縮小"></div>
+    </div>
+    <svg id="world" aria-hidden="true" preserveAspectRatio="none"></svg>
+    <div id="pins" hidden role="group" aria-label="絵の地図の行き先"></div>
+    <button id="here" type="button" hidden>
+      <span id="who"></span><span class="sample">見本の固定位置</span>
+    </button>
+    <div id="notices" role="status">
+      <p id="tiles" hidden></p>
+      <p id="rough" hidden>今いる所が、大まかにしか分かりません。</p>
+      <div id="notice" hidden><p id="message"></p>
+        <button type="button" id="home" hidden>浅草を見る</button>
+      </div>
+    </div>
+    <div id="tools">
+      <p id="privacy"><span>位置は、この画面にだけ<b>出ます。</b></span><span>どこにも送りません。</span></p>
+      <button id="locate" type="button" aria-describedby="privacy">
+        <span class="target"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="10.7"/><circle cx="16" cy="16" r="4" fill="currentColor"/><path d="M16 1v6m0 18v6M1 16h6m18 0h6"/></svg></span>
+        <span id="locate-text">今いる所</span>
+      </button>
+    </div>
+    <a id="credit" href="https://www.openstreetmap.org/copyright" rel="noopener noreferrer" referrerpolicy="no-referrer" target="_blank">© OpenStreetMap contributors</a>
+  </section>
+  <footer>
+    <section id="chooser" aria-label="行き先を選ぶ">
+      <div id="filters" role="group" aria-label="カテゴリーでしぼる">
+        <div id="tabs"></div>
+        <button id="turn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4l8 8-8 8"/></svg></button>
+      </div>
+      <div class="caption">
+        <h2 id="list-title">行き先</h2>
+        <span id="index"></span><span id="hint">横にスライド →</span>
+      </div>
+      <div id="rows" role="group" aria-labelledby="list-title"></div>
+    </section>
+    <section id="detail" hidden aria-labelledby="destination">
+      <button type="button" id="close" aria-label="札を閉じる"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"/></svg></button>
+      <div class="summary">
+        <svg id="scene" aria-hidden="true" viewBox="82 0 186 122" preserveAspectRatio="xMidYMid slice"></svg>
+        <div><h2 id="destination"></h2><p id="word"></p><p id="distance" class="meters" hidden></p></div>
+      </div>
+      <a id="map" rel="noopener noreferrer" referrerpolicy="no-referrer" target="_blank">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15M15 6v15"/></svg>地図で見る
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M7 5h12v12"/></svg>
+      </a>
+      <p id="together">いっしょに行く人をさがす（準備中）</p>
+    </section>
+  </footer>
+  <div role="status" id="count" class="sr"></div>
+</main>
+</body>
+</html>
