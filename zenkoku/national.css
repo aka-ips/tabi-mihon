@@ -1,0 +1,264 @@
+
+#app:not([data-screen=start]):not([data-screen=walk]){grid-template-rows:auto minmax(0,1fr) auto;padding-bottom:0}
+#app.community{grid-template-rows:auto 52px minmax(0,1fr) auto!important}
+#returnBar{grid-column:1;grid-row:3;display:flex;align-items:center;min-height:64px;padding:6px 12px calc(6px + env(safe-area-inset-bottom));background:#f8fbff;border-top:1px solid #b7d2df;z-index:5}
+#app.community #returnBar{grid-row:4}
+#returnBar #again{width:140px;min-width:120px;min-height:52px;height:52px;font-size:18px;font-weight:900;letter-spacing:0;background:white;color:#173f55;border:2px solid #2c6480;border-radius:16px;box-shadow:0 3px 6px #1a49653b;padding:0 12px}
+#townbar .toolbar{display:grid;grid-template-columns:minmax(0,1fr) 88px;grid-template-rows:auto;padding:4px 6px;gap:6px;border-radius:16px}
+#townbar #townSelect{grid-column:1;grid-row:1;display:grid;grid-template-columns:minmax(0,1fr) 20px;min-height:60px;width:100%;padding:4px 8px!important;background:#e6f5ff;border:2px solid #4586a5;border-radius:12px;text-align:left;gap:2px 4px}
+#townSelect .chooseLabel{grid-column:1;grid-row:1;display:block;font-size:16px;font-weight:900}
+#townbar #townSelect #townLabel{grid-column:1;grid-row:2;font-size:16px;line-height:1.25;min-width:0;text-align:left}
+#townbar #townSelect>span:last-child{grid-column:2;grid-row:1/3;font-size:24px}
+#townbar #townLabel .labelName,#townbar #townLabel .labelWard{white-space:normal;word-break:normal;overflow-wrap:anywhere;font-size:16px}
+#townbar .toolbar .countTag{grid-column:2;grid-row:1;width:88px;align-self:start;margin-top:8px}
+#townbar #example{position:static;display:flex;justify-content:flex-end;font-size:16px;line-height:20px;margin:2px 6px 0}
+#townbar #viewingTown{display:none}
+#townbar #example>span:last-child{white-space:normal}
+#townPicker{width:min(560px,calc(100vw - 20px));max-width:calc(100vw - 20px);max-height:calc(100dvh - 24px);padding:16px 12px;overflow-y:auto;overscroll-behavior:contain}
+#townPicker h2{font-size:24px}
+#townPicker h3{font-size:18px;margin:12px 0 8px}
+#townPicker #townList{margin:10px 0;padding-bottom:8px;display:grid;gap:12px;min-width:0}
+#townList section{display:grid;gap:8px;min-width:0}
+#townList .townOption{width:100%;min-height:64px;padding:10px;min-width:0}
+#townList .townOption strong{font-size:18px;line-height:1.4;white-space:normal;word-break:normal;overflow-wrap:anywhere;text-align:left}
+#townList .townOption span{font-size:16px;white-space:normal;overflow-wrap:anywhere}
+.regionButtons{display:flex;flex-wrap:wrap;gap:6px}
+.regionButtons button{min-width:72px;min-height:48px;padding:8px 12px;border:2px solid #9bbdcd;border-radius:12px;background:white;font-size:16px}
+.regionButtons button[aria-pressed=true]{background:#096eaa;color:#fff;border-color:#096eaa}
+#regionTowns{min-width:0}
+#townPicker>.plain{position:sticky;bottom:0;min-height:48px;z-index:1;border:2px solid #7c9caa}
+#trip #rows{position:relative;display:flex;gap:8px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-behavior:auto;overscroll-behavior-x:contain;touch-action:pan-x pan-y;scrollbar-width:none;margin:0 10px;max-height:none;align-items:stretch}
+#trip #rows::-webkit-scrollbar{display:none}
+#trip #rows::after{content:'';flex:0 0 24px}
+#trip #rows button.row{flex:0 0 calc(100% - 32px);width:calc(100% - 32px);height:auto;min-height:80px;scroll-snap-align:start;scroll-snap-stop:always;opacity:1;filter:none;touch-action:pan-x pan-y;border-radius:16px;padding:6px;overflow:hidden;align-items:center;gap:8px}
+#trip #rows .copy{min-width:0;overflow:visible;max-height:none}
+#trip .copy strong,#trip #destination{font-size:16px;line-height:1.3;white-space:normal;word-break:normal;overflow-wrap:anywhere}
+#trip .copy .word{font-size:16px;line-height:1.3;white-space:normal;overflow-wrap:anywhere}
+#trip #rows .arrow{display:none}
+#trip #rows .thumb{width:56px;height:56px;flex:0 0 56px}
+#trip #cardMap{height:48px;min-height:48px;margin:0 10px;border-radius:12px}
+#carouselControls{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 10px;min-height:44px}
+#carouselControls button{width:44px;min-width:44px;height:44px;min-height:44px;font-size:32px;background:#fff;color:#155b82;border:1px solid #aecfdf;border-radius:12px;padding:0}
+#carouselControls button:disabled{opacity:.35;cursor:default}
+.cardProgress{display:flex;align-items:center;justify-content:center;gap:10px;min-width:0;font-size:16px}
+#cardDots{display:flex;gap:4px;flex-wrap:wrap}
+#cardDots i{width:6px;height:6px;border-radius:50%;background:#b0c4ce}
+#cardDots i.active{background:#075f99}
+#trip .caption{height:auto;min-height:26px;flex-wrap:wrap;gap:2px 8px;padding:2px 10px}
+#trip .caption h2{font-size:16px;min-width:0;overflow-wrap:anywhere;white-space:normal}
+#trip.longTown .caption #hint{display:inline}
+#trip footer{padding-bottom:4px}
+#trip{grid-template-rows:minmax(0,1fr) auto auto}
+#noticeBand:has(#nationalLocation:not([hidden])){height:auto;min-height:48px;overflow:visible}
+#noticeBand #nationalLocation{font-size:16px;line-height:1.3;overflow-wrap:anywhere;position:static;padding:3px 4px}
+#noticeBand:has(#nationalLocation:not([hidden])) #bandPrivacy{display:none}
+#noticeBand:has(#nationalLocation:not([hidden])) #notices{height:auto;min-height:22px}
+#townMapChoice button{white-space:normal;word-break:normal;overflow-wrap:anywhere;text-align:left}
+@media(orientation:landscape) and (max-height:540px){
+ #townbar{padding-top:calc(2px + env(safe-area-inset-top));padding-bottom:2px}
+ #townbar .toolbar{padding:1px 6px;grid-template-columns:minmax(0,1fr) 88px}
+ #townbar #townSelect{display:flex;flex-wrap:wrap;align-items:center;min-height:48px;padding:2px 8px!important}
+ #townbar #townSelect .chooseLabel{margin-right:6px}
+ #townbar #townSelect #townLabel{flex:1}
+ #townbar #example{display:none}
+ #trip{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto}
+ #trip #stage{grid-column:1;grid-row:1}
+ #trip footer{grid-column:2;grid-row:1/3;display:block;overflow:auto;min-height:0;height:auto!important}
+ #trip #noticeBand{grid-column:1;grid-row:2}
+ #trip #chooser{width:100%}
+ #trip #filters{padding:2px 4px}
+ #trip .filter,#trip #turn{min-height:44px!important;height:auto}
+ #trip #rows button.row{min-height:80px}
+ #trip #rows .thumb{width:44px;height:44px;flex-basis:44px}
+ #returnBar{min-height:60px;padding-top:4px;padding-bottom:calc(4px + env(safe-area-inset-bottom))}
+}
+@media(prefers-reduced-motion:reduce){#trip #rows{scroll-behavior:auto}}
+
+
+@media(orientation:landscape) and (max-height:540px){
+ #trip footer{padding:0;overflow:hidden;display:block}
+ #trip #chooser{height:100%;min-height:0;display:grid;grid-template-rows:44px 20px minmax(44px,1fr) 44px 48px}
+ #trip #filters{height:44px;min-height:0;padding:0 4px}
+ #trip .caption{height:20px;min-height:20px;padding:0 8px;flex-wrap:nowrap;overflow:hidden}
+ #trip .caption h2{font-size:16px;white-space:nowrap;overflow:auto;flex:1}
+ #trip .caption #hint{font-size:16px;flex:none}
+ #trip #rows{min-height:0;height:100%}
+ #trip #rows button.row{height:100%;min-height:44px;max-height:100%;padding:4px;align-items:center}
+ #trip #rows .copy{max-height:100%;overflow-y:auto;min-height:0;overscroll-behavior:contain}
+ #trip #rows .thumb{width:36px;height:36px;flex-basis:36px}
+ #trip #cardMap{margin:0 8px}
+ #carouselControls{padding-inline:8px}
+ .cardProgress{gap:4px}
+ #cardDots{gap:3px}
+ #cardDots i{width:5px;height:5px}
+}
+
+#app.community .sheet{overflow:hidden}
+
+
+@media(orientation:portrait) and (max-height:710px){
+ #trip #chooser{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;grid-template-rows:auto auto 44px 48px}
+ #trip #filters{grid-column:1/4;grid-row:1}
+ #trip #rows{grid-column:1/4;grid-row:2}
+ #trip .caption,#trip #carouselControls{display:contents}
+ #trip .caption h2{display:none}
+ #trip #hint{grid-column:2;grid-row:3;align-self:end;justify-self:center;line-height:22px;font-size:16px;margin:0}
+ #trip #cardPrev{grid-column:1;grid-row:3;justify-self:start;margin-left:2px}
+ #trip #cardNext{grid-column:3;grid-row:3;justify-self:end;margin-right:2px}
+ #trip .cardProgress{grid-column:2;grid-row:3;align-self:start;justify-self:center;height:22px}
+ #trip #chooser:has(#hint[hidden]) .cardProgress{align-self:center}
+ #trip #cardMap{grid-column:1/4;grid-row:4}
+ #trip #stage #locate .target{width:48px;height:48px}
+}
+
+
+#returnBar{justify-content:space-between;gap:4px}
+#returnBar #carouselControls{display:none;padding:0;gap:4px;min-width:0}
+#app[data-screen=map] #returnBar #carouselControls{display:flex}
+#returnBar .cardProgress{gap:0;min-width:48px}
+#returnBar #cardDots{display:none}
+#townbar #townLabel .townWord,#townList .townWord{display:inline-block;white-space:pre;word-break:keep-all;overflow-wrap:normal}
+#townbar #townLabel .labelName,#townbar #townLabel .labelWard,#townList .townOption strong{overflow-wrap:normal;word-break:keep-all}
+#townbar #townSelect{min-height:52px}
+#trip #chooser{display:block}
+#trip #rows{height:auto}
+#trip .caption{display:none}
+#trip footer{min-height:0}
+#trip #noticeBand{height:48px;min-height:0;max-height:70px;overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;justify-content:flex-start}
+#trip #noticeBand #notices{height:auto;min-height:44px;flex:none;justify-content:flex-start}
+#trip #noticeBand #nationalLocation{order:-1;flex:none}
+#trip #noticeBand:has(#nationalLocation:not([hidden])){height:70px;overflow-y:auto}
+#trip #noticeBand #notice{height:auto;min-height:22px}
+#trip #noticeBand #measured{white-space:normal}
+#townPicker{padding:0;overflow:hidden;max-height:calc(100dvh - 20px)}
+#townPicker[open]{display:flex;flex-direction:column}
+#townPicker .pickerHead{display:flex;justify-content:space-between;align-items:center;gap:8px;flex:none;padding:8px 12px;background:#fffefa;border-bottom:1px solid #b7d2df}
+#townPicker .pickerHead h2{font-size:22px;margin:0}
+#townPicker .pickerHead button{min-height:48px;min-width:80px;margin:0;border:2px solid #7c9caa}
+#townPicker #townList{overflow-y:auto;min-height:0;margin:0;padding:8px 12px;display:block}
+#townPicker #regionTowns{margin-top:8px}
+#townList .townOption strong{font-size:18px}
+@media(orientation:portrait) and (max-height:699px){
+ #townbar{padding:2px 6px}
+ #townbar .toolbar{padding:0 2px;gap:4px;grid-template-columns:minmax(0,1fr) 72px}
+ #townbar #townSelect{min-height:52px;height:52px;padding:1px 4px!important;gap:0;display:flex;align-items:center}
+ #townSelect .chooseLabel{display:none}
+ #townbar #townSelect #townLabel{display:block;flex:1;font-size:16px;line-height:1.2}
+ #townbar #townLabel .labelName{display:block}
+ #townbar #townLabel .labelWard{display:none}
+ #townbar #townSelect>span:last-child{flex:none;width:16px}
+ #townbar #example{display:none}
+ #townbar .toolbar .countTag{width:72px;margin:0;font-size:16px}
+ #trip #filters{padding:0 6px;height:44px}
+ #trip .filter,#trip #turn{min-height:44px;height:44px}
+ #trip #rows button.row{min-height:66px;padding:4px;gap:6px}
+ #trip #rows .thumb{width:56px;height:56px;flex-basis:56px}
+ #trip #cardMap{margin-top:0}
+ #friends #howMany{min-height:60px;height:60px;padding:2px}
+ #friends #howMany b{font-size:40px}
+}
+@media(orientation:landscape) and (max-height:540px){
+ #app.community{grid-template-columns:124px minmax(0,1fr);grid-template-rows:auto 52px minmax(0,1fr)!important}
+ #app.community #townbar{grid-column:1/3;grid-row:1}
+ #app.community #communityTabs{grid-column:2;grid-row:2}
+ #app.community .sheet{grid-column:2;grid-row:3}
+ #app.community #returnBar{grid-column:1;grid-row:2/4;align-items:flex-end;justify-content:center;padding:4px 0;border-right:1px solid #b7d2df}
+ #app.community #returnBar #again{width:120px;padding:0 4px}
+ #townbar #townSelect{min-height:44px;height:44px;display:flex;align-items:center;gap:4px}
+ #townSelect .chooseLabel{display:none}
+ #townbar #townSelect #townLabel{display:flex;flex-wrap:wrap;align-items:center;gap:4px;flex:1}
+ #townbar #townSelect>span:last-child{width:20px}
+ #townbar .toolbar{padding:0 2px}
+ #trip #chooser{height:100%;display:grid;grid-template-rows:44px minmax(0,1fr) 48px}
+ #trip #filters{grid-row:1}
+ #trip #rows{grid-row:2;height:100%}
+ #trip #cardMap{grid-row:3}
+ #trip #rows .thumb{display:none}
+ #trip #rows button.row{height:100%;min-height:0}
+ #trip #rows .copy{overflow:visible;max-height:none}
+ #trip #noticeBand{height:48px;max-height:70px}
+ #townPicker{width:min(780px,calc(100vw - 20px));height:calc(100dvh - 20px)}
+ #townPicker #townList{display:grid;grid-template-columns:148px minmax(0,1fr);gap:12px;overflow:hidden;flex:1}
+ #townList>.regionButtons{grid-column:1;grid-row:1/3;display:flex;flex-direction:column;flex-wrap:nowrap;overflow-y:auto;gap:4px}
+ #townList>.regionButtons button{min-height:44px;flex:none}
+ #townPicker #regionTowns{grid-column:2;grid-row:1/3;overflow-y:auto;margin:0}
+ #townList>section{display:none}
+ #townPicker h3{margin-top:0}
+ #friends .roster{overflow:auto;flex:1}
+ #friends .cta{flex:none}
+ #friends #howMany{min-height:32px;height:32px;padding:0}
+ #friends #howMany b{font-size:24px}
+}
+
+#townbar #townSelect{min-width:0}
+#townbar .toolbar .countTag{min-width:0}
+@media(orientation:portrait) and (max-height:699px){
+ #townbar #townSelect{display:grid;grid-template-columns:minmax(0,1fr) 16px;grid-template-rows:19px 25px;align-content:center;gap:0 2px}
+ #townSelect .chooseLabel{display:block;grid-row:1;grid-column:1;line-height:19px}
+ #townbar #townSelect #townLabel{grid-row:2;grid-column:1;line-height:20px}
+ #townbar #townSelect>span:last-child{grid-row:1/3;grid-column:2;align-self:center}
+ #townbar #townLabel .labelPrefix{display:none}
+}
+
+@media(orientation:landscape) and (max-height:540px){
+ #app[data-screen=map]{grid-template-rows:auto minmax(0,1fr)}
+ #app[data-screen=map] #trip{grid-column:1;grid-row:2}
+ #app[data-screen=map] #returnBar{grid-column:1;grid-row:2;align-self:end;justify-self:end;width:50%;height:61px;min-height:61px;padding:4px 2px;gap:0}
+ #app[data-screen=map] #returnBar #again{width:140px;min-width:140px}
+ #app[data-screen=map] #returnBar #carouselControls{gap:0}
+ #app[data-screen=map] #returnBar .cardProgress{min-width:40px}
+ #app[data-screen=map] #trip #chooser{height:calc(100% - 61px)}
+}
+
+@media(orientation:landscape) and (max-height:540px){
+ #friends .roster{min-width:0;overflow:hidden}
+ #friends #howMany{flex-direction:column;min-height:64px;height:64px;font-size:18px;gap:0;line-height:1.2;width:100%}
+ #friends #howMany span{font-size:20px;gap:5px}
+ #friends #faces{grid-template-columns:repeat(2,minmax(0,1fr));overflow-y:auto;overflow-x:hidden;flex:1;align-content:start;min-height:0}
+ #friends #faces li{min-width:0}
+ #friends .filters button{min-width:0;flex:1;white-space:normal;min-height:44px;height:auto;padding:2px;gap:2px;line-height:1.15}
+}
+
+
+@media(orientation:landscape) and (max-height:540px){
+#app[data-screen=map]{grid-template-rows:auto minmax(0,1fr) auto}#app[data-screen=map] #returnBar{grid-row:3;align-self:stretch;justify-self:stretch;width:auto;height:57px;min-height:57px;padding:0 12px 4px;gap:4px}#app[data-screen=map] #townbar{padding-top:0;padding-bottom:0}#app[data-screen=map] #townbar .countTag{margin-top:0}#app[data-screen=map] #trip #chooser{height:100%}#trip #noticeBand{height:22px;min-height:22px;max-height:70px;padding-block:0}#trip #noticeBand #notices{min-height:22px}
+}
+
+
+#app[data-screen=map]:has(#detail:not([hidden])) #returnBar #carouselControls{display:none}
+
+#townbar .toolbar .countTag{display:flex;flex-direction:column;justify-content:center;gap:0;padding:2px 3px;line-height:20px}
+#townbar .countTag>i{display:none}
+#townbar .countTag .countLabel{display:block;white-space:nowrap;font-size:16px;line-height:20px}
+#townbar .countTag b{font-size:16px;letter-spacing:0}
+#townbar .countTag .countSample{display:block;font-size:16px;line-height:20px}
+#howMany .populationSample{font-size:16px;line-height:20px;letter-spacing:0;-webkit-text-stroke:0;text-shadow:none}
+
+#townList .townOption .townWord{white-space:pre;word-break:keep-all;overflow-wrap:normal}
+#app #trip .caption{display:none!important}
+@media(orientation:landscape) and (max-height:540px){
+ #app[data-screen=map] #returnBar #carouselControls{gap:4px}
+ 
+ #townPicker #townList:has(>section){grid-template-columns:148px minmax(0,1fr) minmax(0,1fr)}
+ #townList>section{display:grid;grid-column:2;grid-row:1/3;overflow-y:auto;align-content:start;grid-auto-rows:max-content;gap:8px}
+ #townList>section .townOption{height:max-content;align-self:start;grid-template-rows:max-content max-content}
+ #townPicker #townList:has(>section) #regionTowns{grid-column:3}
+}
+
+
+#trip #rows{overflow-x:hidden;scroll-snap-type:none;touch-action:pan-y;gap:0}
+#trip #rows::after{content:none}
+#trip #rows button.row{flex:0 0 100%;width:100%;scroll-snap-align:none;scroll-snap-stop:normal;touch-action:pan-y}
+#trip #rows button.row[hidden]{display:none!important}
+#returnBar{gap:12px}
+#returnBar #again{flex:0 0 140px;min-width:140px}
+#returnBar #carouselControls{gap:0;flex:0 1 184px;min-width:164px}
+#returnBar #carouselControls button{flex:0 0 52px;width:52px;min-width:52px;height:52px;min-height:52px;background:var(--blue);color:white;font-size:36px;border:0}
+#returnBar .cardProgress{flex:1;min-width:60px;font-size:18px;white-space:nowrap}
+#returnBar #index{font-size:18px;letter-spacing:-.6px}
+@media(max-width:340px){#returnBar{padding-inline:2px}}
+@media(orientation:landscape) and (max-height:540px){
+ #app[data-screen=map] #returnBar{gap:12px}
+ #app[data-screen=map] #returnBar #carouselControls{gap:0}
+ #app[data-screen=map] #returnBar .cardProgress{min-width:60px}
+}

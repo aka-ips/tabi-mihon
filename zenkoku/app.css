@@ -1,0 +1,217 @@
+/* 入口以外は、上下の帯の間を各画面に割り当てる。 */
+#app{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) 64px;padding-bottom:env(safe-area-inset-bottom);background:#fffefa}
+#app[data-screen=start]{display:block;padding:0}
+#intro{inset:max(var(--edge),env(safe-area-inset-top)) var(--edge) auto}
+#townbar{z-index:4;background:linear-gradient(#47bafa,#92ddff);padding:calc(6px + env(safe-area-inset-top)) 9px 4px;box-shadow:0 2px 5px #13759b33}
+.toolbar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:4px 5px;background:#fff;border-radius:22px;box-shadow:0 3px 0 #0d628d30}
+#again{justify-self:start;white-space:nowrap;font-size:16px;letter-spacing:-.05em;gap:4px;border-radius:32px}
+#companion .facePic{width:42px;height:42px;border:2px solid #a8dcf3;box-shadow:none}
+#screenName{font-size:clamp(18px,5.3vw,23px);font-weight:900;letter-spacing:-.04em;outline:none;white-space:nowrap}
+.countTag{justify-self:end;gap:2px;font-weight:800;letter-spacing:-.035em}
+.countTag .icon:last-child{width:15px}
+#example{display:flex;justify-content:space-between;align-items:center;gap:5px;margin:4px 6px 0;line-height:1.45;font-size:16px;color:#133b55;letter-spacing:-.025em;white-space:nowrap;text-shadow:0 1px #ffffffb8}
+#example span:first-child{font-weight:900}
+#bar{position:relative;inset:auto}
+#bar .badgeLabel{position:absolute;top:7px;left:calc(50% + 15px);font-size:16px;letter-spacing:-.065em;line-height:1.25}
+#bar button{border-radius:0;gap:1px}
+#bar button:focus-visible{outline-offset:-4px}
+#bar [data-go=friends] .icon{margin-right:46px}
+#bar [data-go=friends] .badge{left:calc(50% - 11px)}
+/* 数と顔、書き込みがどの町の見本かを近くにも表示する。 */
+#faces li{position:relative;width:100%}
+.demoTag{position:absolute;right:1px;bottom:1.6em;padding:2px 5px;border-radius:8px;font-size:16px;letter-spacing:-.045em;line-height:1.15;background:#fffef7;color:#38586d;box-shadow:0 1px 3px #4231232b}
+.noteSample{font-size:16px;letter-spacing:-.04em;line-height:1.15;color:#354e5d;margin-left:auto;background:#ffffff91;padding:2px 4px;border-radius:6px}
+#paper .signature{flex-wrap:wrap;gap:4px}
+#paper .signature>span:nth-child(2){letter-spacing:-.04em}
+#paper .mine .signature{gap:8px}
+dialog .sample{white-space:normal;text-align:center;font-size:16px;letter-spacing:-.06em}
+dialog{overscroll-behavior:contain}
+#compose textarea{min-width:0}
+#types button[aria-pressed=true]:before{right:1px}
+.welcome p{padding-inline:1.88em}
+.welcome p:before{right:auto;left:0}
+.welcome p:after{left:auto;right:0}
+#boardTitle{white-space:nowrap}
+#trip{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;min-height:0;isolation:isolate;overflow:hidden}
+#mapHead{position:absolute;inset:6px 7px auto;display:flex;align-items:flex-start;gap:5px;z-index:4;pointer-events:none}
+#switcher{pointer-events:auto;background:#fff;box-shadow:0 1px 5px #23495d42;border-radius:19px;padding:0}
+#switcher button{padding-inline:11px;color:#035f94;border-radius:19px}
+#switcher :disabled{display:none}
+#notices{position:static;transform:none;flex:1;min-width:0;align-self:center;gap:3px}
+#fix-info{padding:5px 8px;justify-self:end}
+#measured{white-space:nowrap}
+#rough,#tiles,#geo-message{line-height:1.3;word-break:normal;overflow-wrap:anywhere}
+#rough{text-wrap:pretty}
+#notice,#tiles{padding:5px 7px}
+#tools{bottom:44px;align-items:flex-end}
+#privacy{margin-right:auto;padding:6px 10px}
+#guide{gap:4px}
+#guide #away{letter-spacing:-.03em;max-width:8em}
+#locate.returning #locate-text{padding:4px 9px}
+#locate-text{font-weight:850}
+#stage #credit{padding-bottom:4px}
+#trip footer{padding:0 0 8px}
+#filters{padding:7px 9px}
+.filter,#turn{min-height:clamp(52px,7.25dvh,66px)}
+.filter .icon{height:27px}
+#trip .caption{height:36px;padding:0 14px;gap:8px;font-size:16px}
+.caption h2{font-size:17px}
+#rows{margin:0 10px}
+button.row{min-height:99px;gap:10px;padding:7px 10px 6px 7px;border-radius:18px 18px 0 0;box-shadow:none}
+.thumb{width:clamp(76px,24vw,112px);height:clamp(78px,10.3dvh,98px)}
+#cardMap{margin:0 10px;min-height:44px;display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;border-radius:0 0 18px 18px;color:white;background:var(--blue);box-shadow:inset 0 -3px #123f6738}
+#cardMap svg{width:20px;height:20px;stroke:currentColor;stroke-width:2.25;fill:none;stroke-linecap:round;stroke-linejoin:round}
+#cardMap svg:last-child{width:16px}
+#cardMap:active,#map:active{background:#084b78}
+#detail{padding:10px 10px 0}
+#destination,.copy strong{word-break:keep-all;line-break:strict;white-space:normal;overflow-wrap:normal}
+#destination{display:block;padding-right:0;min-height:0}
+.copy strong,#destination{font-size:clamp(19px,5.1vw,24px)}
+.copy,.summary{line-height:1.32}
+.copy .meters,.summary .meters{font-size:16px}
+#detail .summary{display:grid;grid-template-columns:clamp(64px,21vw,105px) minmax(0,1fr);padding-right:0;gap:4px 10px;align-items:center}
+#detail .summary>div{display:contents}
+#detail #destination{grid-column:2;padding-right:46px;min-height:40px;align-content:center}
+#detail .summary #scene{width:100%;grid-row:1/4;grid-column:1}
+#word,#detail .meters{grid-column:2;margin:0}
+#detail #close{top:7px}
+#filters[data-page="1"] span{word-break:keep-all;overflow-wrap:normal}
+#filters[data-page="1"] .filter:nth-child(6){color:#405c72}
+@media(max-width:380px){
+ #townbar{padding-inline:6px}
+ #companion .facePic{width:38px;height:38px}
+ #again{gap:2px}
+ .countTag{padding:0 7px;gap:1px}
+ .countTag .icon:last-child{display:none}
+ #paper .noteSample{padding:1px 2px}
+ #paper .signature .facePic{width:29px;height:29px}
+ #paper .signature{gap:3px}
+ #filters{padding-inline:6px}
+ #rows,#cardMap{margin-inline:7px}
+ button.row{padding-inline:6px;gap:6px}
+ .thumb{width:clamp(56px,50vw - 104px,85px)}
+ .arrow{width:16px}
+ #trip .caption{padding:0 9px;gap:6px}
+ #trip .caption h2{font-size:16px;letter-spacing:-.04em}
+ #hint{letter-spacing:-.045em}
+ #switcher button{padding-inline:8px}
+ #guide #home{padding-inline:6px}
+ #fix-info{letter-spacing:-.045em}
+}
+@media(max-width:350px){
+ #screenName{font-size:17px}
+ #companion .facePic{width:34px;height:34px}
+ #again{letter-spacing:-.08em}
+ .countTag .icon:first-child{width:19px}
+ #example{margin-inline:3px}
+ #paper .noteSample{margin-left:0}
+ #paper .signature>span:nth-child(2){letter-spacing:-.065em}
+ #paper .signature .facePic{width:27px;height:27px}
+ #trip .caption{letter-spacing:-.055em;gap:5px;padding-inline:7px}
+ #mapHead{inset:4px 4px auto;gap:3px}
+ #fix-info{padding:5px}
+ #guide{padding:3px;gap:2px}
+ #guide #home{letter-spacing:-.06em}
+ #guide #away{line-height:1.18}
+ #stage #locate-text{letter-spacing:-.04em}
+ #boardTitle{gap:8px}
+}
+@media(max-height:710px){
+ #townbar{padding-block:calc(4px + env(safe-area-inset-top)) 3px}
+ .toolbar{padding-block:2px}
+ #example{margin-top:3px;line-height:1.32}
+ #trip footer{padding-bottom:4px}
+ #filters{padding-block:4px}
+ .filter,#turn{min-height:50px;gap:2px;padding-block:3px}
+ .filter .icon{height:23px}
+ #filters[data-page="1"] .filter{min-height:63px}
+ #filters[data-page="1"] .icon{height:19px}
+ #trip .caption{height:29px}
+ button.row{min-height:76px;padding-block:4px}
+ .thumb{height:68px}
+ .copy{gap:1px;line-height:1.23}
+ .summary{gap:4px}
+ #locate .target{width:49px;height:49px}
+ #locate{gap:2px}
+ #stage #tools{bottom:42px}
+ #stage[data-offline=true] #tools,[data-view=picture] #stage #tools{bottom:7px}
+ #stage #privacy{padding:5px 7px}
+ #guide #home{height:44px}
+ #tools:has(.returning) .target{display:none}
+ #tools:has(.returning) #locate-text{padding-block:7px}
+ .demoTag{bottom:1.3em;right:0}
+}
+@media(max-height:610px){
+ #tools:has(#guide:not([hidden])) #locate-text{padding-inline:4px}
+ #stage #guide{gap:3px}
+ #fix-info{line-height:1.2}
+ #rough{line-height:1.16;padding-top:2px}
+ #stage #tools{inset-inline:5px}
+ #trip .copy strong{font-size:18px}
+ #trip .copy{line-height:1.18}
+ #filters[data-page="1"] #tabs{grid-template-columns:.91fr 1.66fr 1.5fr}
+ #bar .badgeLabel{letter-spacing:-.08em}
+}
+/* 一言の署名は二行目に時刻と「見本」をそろえる。 */
+.signature time{display:inline}
+.signature .noteSample,#paper .signature .noteSample{display:inline-block;padding:0 2px;margin-left:3px;border-radius:4px;line-height:1.08}
+#paper .note:not(.mine) .signature{flex-wrap:nowrap}
+#paper .note:not(.mine) .signature>span:last-child{white-space:nowrap}
+#paper .note:not(.mine) .signature .facePic{width:clamp(26px,8.5vw,36px);height:clamp(26px,8.5vw,36px)}
+#paper .note:not(.mine) .signature{letter-spacing:-.035em}
+#paper .note.mine .signature time{display:block}
+#smallWarning{display:none}
+#rough{text-wrap:balance;word-break:keep-all;overflow-wrap:break-word}
+#fix-info{max-width:100%;min-width:0}
+#notices{align-self:flex-start}
+#mapHead{align-items:flex-start}
+#guide:has(#away.long){flex-direction:row;gap:3px}
+#guide #away{word-break:keep-all}
+#guide #away span{font-variant-numeric:tabular-nums}
+#trip[data-view=picture] #tools{bottom:9px}
+#trip[data-view=picture] #mapHead:has(#fix-info:not([hidden])) #tiles{display:none}
+#trip[data-view=picture][data-offline=true] #mapHead:has(#fix-info:not([hidden])) #real{white-space:normal;line-height:1.1}
+#trip[data-view=picture][data-offline=true] #mapHead:has(#fix-info:not([hidden])) #real:before{content:"方眼から";display:block}
+@media(max-height:710px){
+ #notices{align-self:flex-start}
+ #mapHead{top:4px}
+ #stage #guide{padding:2px 3px;gap:3px}
+ #stage #guide #home{padding-inline:6px}
+ #stage #tools{bottom:44px}
+ #trip[data-view=picture] #stage #tools{bottom:6px}
+ #stage #guide #away{line-height:1.18}
+ #stage #locate.watching:not(.returning) .target{display:none}
+ #stage #locate.watching:not(.returning) #locate-text{padding:10px 5px;line-height:24px;color:#a52618}
+ #stage #locate.watching:not(.returning){min-height:44px}
+ #trip:has(#fix-info:not([hidden]) #rough:not([hidden])):has(#chooser:not([hidden])) #rough{display:none}
+ #trip:has(#fix-info:not([hidden]) #rough:not([hidden])) .caption{display:none}
+ #trip:has(#fix-info:not([hidden]) #rough:not([hidden])) #smallWarning{display:block;text-align:center;font-weight:800;color:#703d0b;background:#fff2ce;padding:2px 6px;line-height:1.2;text-wrap:balance;letter-spacing:-.045em}
+ #fix-info{padding:4px 6px}
+ #trip .caption{height:26px}
+ #trip #filters{padding-block:3px}
+}
+@media(max-width:350px){
+ #paper .note:not(.mine) .signature{gap:2px}
+ #paper .signature .noteSample{margin-left:2px;padding:0 1px}
+ #paper .note:not(.mine) .signature .facePic{width:25px;height:25px}
+ #paper .signature time{letter-spacing:-.07em}
+ #trip #guide #away.long{font-variant-numeric:normal;letter-spacing:-.07em}
+ #trip #guide #away.long span{letter-spacing:-.075em}
+ #trip #guide #home{padding-inline:4px}
+ #trip #tools:has(#away.long) #locate-text{white-space:normal;max-width:65px;text-wrap:balance;line-height:1.18;padding:4px}
+ #trip #fix-info{padding-inline:4px}
+ #trip #measured{letter-spacing:-.065em}
+ #trip .caption #hint{font-weight:650}
+ #paper .note:not(.mine){padding-inline:5px}
+}
+@media(max-height:610px){
+ #paper{padding:8px 6px 6px;gap:10px 8px}
+ #paper .note:not(.mine){gap:2px;padding-block:7px 5px}
+ #paper .note .words{line-height:1.25}
+ #trip #filters[data-page="1"] .filter{min-height:56px;gap:0;padding-block:2px}
+ #trip #filters[data-page="1"] span{line-height:1.1}
+ #trip #filters[data-page="1"] .filter .icon{height:18px}
+ #trip .copy .meters{letter-spacing:-.045em}
+ #trip .copy .word{letter-spacing:-.04em}
+ #stage #guide #home{padding:0 4px}
+}

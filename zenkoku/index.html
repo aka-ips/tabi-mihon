@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#58c4fa">
+<meta name="robots" content="noindex">
+<meta http-equiv="x-dns-prefetch-control" content="off">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src data: https://tile.openstreetmap.org; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>出かけよう＆当てよう｜本物の地図版 全国</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="vendor/leaflet.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="welcome.css">
+<link rel="stylesheet" href="community.css">
+<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="tokyo.css">
+<link rel="stylesheet" href="entrance.css">
+<link rel="stylesheet" href="national.css">
+<link rel="stylesheet" href="gps.css">
+<script src="vendor/leaflet.js" defer></script>
+<script src="artwork.js" defer></script>
+<script src="travelers.js" defer></script>
+<script src="scenery.js" defer></script>
+<script src="town.js" defer></script>
+<script src="places.js" defer></script>
+<script src="national-art.js" defer></script>
+<script src="national.js" defer></script>
+<script src="atlas.js" defer></script>
+<script src="gps-help.js" defer></script>
+<script src="map.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<main id="app" data-screen="start">
+ <section id="start" aria-label="旅に出る">
+  <svg id="sunrise" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" preserveAspectRatio="none"></svg>
+  <div id="intro">
+    <div class="brand">
+      <svg viewBox="90 116 844 773" overflow="visible" aria-hidden="true"> <g transform="translate(512 566) rotate(-10)" fill="#163D55"> <path d=" M -159 -246 L -151 -354 C -147 -411 -117 -438 -58 -440 Q 1 -443 61 -440 C 121 -437 149 -410 152 -351 L 158 -246 L 96 -246 L 90 -346 C 89 -369 80 -378 56 -379 Q 0 -382 -55 -379 C -78 -378 -88 -367 -90 -345 L -96 -246 Z"/> <path fill="#FFBC29" d=" M -273 -252 C -111 -255 122 -254 278 -251 C 342 -250 374 -219 375 -155 C 378 -57 378 65 375 158 C 373 220 342 250 279 252 C 113 256 -111 256 -281 252 C -343 250 -374 219 -375 156 C -377 60 -378 -60 -375 -155 C -373 -217 -341 -251 -273 -252 Z"/> <path fill="#FF8C20" d=" M -374 121 C -364 189 -319 205 -247 206 C -110 210 122 211 249 202 C 336 196 358 170 376 86 L 375 158 C 373 220 342 250 279 252 C 113 256 -111 256 -281 252 C -343 250 -374 219 -375 156 Z"/> <path fill="#FFF2AC" d=" M -375 23 L -375 -155 C -373 -217 -341 -251 -273 -252 C -154 -254 39 -255 171 -253 L 162 -237 C 91 -219 -140 -223 -268 -214 C -316 -211 -331 -190 -336 -141 C -340 -87 -341 -31 -355 7 Q -360 22 -375 23 Z"/> <g stroke="#163D55" stroke-width="14" stroke-linejoin="round" fill="#C36232"> <path d="M -280 -250 Q -288 -4 -281 250 L -216 250 Q -221 4 -215 -250 Z"/> <path d="M 216 -250 Q 221 -6 215 250 L 280 250 Q 289 7 281 -250 Z"/> </g> <path fill="#ED8D44" d="M -273 -243 L -222 -243 -223 -206 Q -249 -209 -274 -205 Z M 223 -243 L 274 -243 275 -207 Q 249 -210 224 -206 Z"/> <path fill="#96402A" d="M -275 205 Q -251 208 -224 206 L -223 244 -274 244 Z M 223 204 Q 250 205 275 199 L 273 244 222 244 Z"/> <path fill="none" stroke="#163D55" stroke-width="39" stroke-linejoin="round" d=" M -273 -252 C -111 -255 122 -254 278 -251 C 342 -250 374 -219 375 -155 C 378 -57 378 65 375 158 C 373 220 342 250 279 252 C 113 256 -111 256 -281 252 C -343 250 -374 219 -375 156 C -377 60 -378 -60 -375 -155 C -373 -217 -341 -251 -273 -252 Z"/> <path transform="translate(6 -7) rotate(-31) scale(0.89)" fill="#FFFFFF" stroke="#163D55" stroke-width="21" stroke-linejoin="round" d=" M 215 0 C 215 -21 192 -37 156 -37 L 77 -37 L -22 -172 Q -30 -183 -45 -183 L -74 -183 Q -91 -183 -85 -165 L -45 -34 L -132 -27 L -165 -76 Q -171 -84 -182 -84 L -198 -84 Q -210 -84 -207 -70 L -191 0 L -207 70 Q -210 84 -198 84 L -182 84 Q -171 84 -165 76 L -132 27 L -45 34 L -85 165 Q -91 183 -74 183 L -45 183 Q -30 183 -22 172 L 77 37 L 156 37 C 192 37 215 21 215 0 Z"/> </g> </svg>
+      <span>出かけよう<span class="amp">&amp;</span>当てよう</span>
+    </div>
+  </div>
+  <section class="welcome" id="welcome">
+    <h1>
+      <span class="sr">旅に出よう！</span>
+      <svg aria-hidden="true" viewBox="-80 -21 706 155" fill="none" stroke-linejoin="round" stroke-linecap="round">
+        <defs>
+          <g id="titleInk">
+            <path transform="rotate(-5 45 50)" d="M24 8l1 11M7 26h35M21 29q1 39-16 61M23 47h15q-1 44-9 46l-9-2M61 8q-4 15-14 25M58 21h34M89 38Q73 50 53 54M59 55v39l14-6M72 50q4 25 24 40M93 52 80 64"/>
+            <path transform="translate(111 8) rotate(4 40 46)" d="M14 15Q4 48 12 77l7-15M41 23q19-5 38-3M38 56Q32 80 82 71"/>
+            <path transform="translate(211 0) rotate(-3 45 46)" d="M12 21v25h68V20M46 7v80M7 65v25h79V63"/>
+            <path transform="translate(313 3) rotate(4 45 48)" d="M46 9q-1 22 2 56C51 98 8 96 9 75c1-18 42-17 74 5M48 33l30-4"/>
+            <path transform="translate(409 4) rotate(-6 40 48)" d="m28 8 35 9M9 43C86 13 86 73 35 93"/>
+          </g>
+          <path id="bang" d="M529 14l-12 49M512 88l-.25 1"/>
+        </defs>
+        <g stroke="#fff" stroke-width="31"><use href="#titleInk"/><use href="#bang" stroke-width="34"/></g>
+        <use href="#titleInk" stroke="#103e5c" stroke-width="15.5"/>
+        <use href="#bang" stroke="#ff6244" stroke-width="19"/>
+        <g stroke="white" stroke-width="7" fill="#ffca27" paint-order="stroke">
+          <path d="m-27 31-15-26q-5-8-12-2t2 13zM-34 49l-27-10q-11-2-11 6t10 8zM-30 65l-20 8q-8 4-3 10t10-2z"/>
+        </g>
+        <path d="M533 111q46 3 53-22t-13-13c-15 13 14 27 38-18" stroke="#fff" stroke-width="4" stroke-dasharray="6 9"/>
+        <g transform="translate(560 5) rotate(-8 27 26)">
+          <path d="M0 13 65 0 42 54 24 33 12 41 14 23Z" fill="white" stroke="white" stroke-width="6"/>
+          <path d="M0 13 65 0 14 24Z" fill="#fff6d8"/><path d="M14 24 65 0 12 41Z" fill="#6faacc"/><path d="M12 41 22 28 36 30Z" fill="#2d739c"/><path d="M22 28 65 0 42 54Z" fill="#fff"/>
+        </g>
+      </svg>
+    </h1>
+    <p>どちらと旅に出る？</p>
+  </section>
+  <div id="travelers" role="group" aria-label="旅のおともを選ぶ"></div>
+  <svg id="breeze" aria-hidden="true" preserveAspectRatio="none"></svg>
+  <button id="walkAgain" type="button" hidden>選びなおす</button>
+  <nav id="journeyDoors" aria-label="旅のメニュー" hidden inert>
+   <button type="button" data-go="map"><span class="doorArt" data-door-art="map"></span><span class="doorName">地図</span></button>
+   <button type="button" data-go="together"><span class="doorArt" data-door-art="together"></span><span class="doorName"><span>共に</span><wbr><span>旅する</span></span></button>
+   <button type="button" data-go="quiz"><span class="doorArt" data-door-art="quiz"></span><span class="doorName">当てよう</span></button>
+   <button type="button" data-go="trail"><span class="doorArt" data-door-art="trail"></span><span class="doorName">足あと</span></button>
+  </nav>
+  <p id="adult">見本です。本物のアプリは、18歳以上の人が使えます。</p>
+ </section>
+ <header id="townbar" hidden>
+   <div class="toolbar">
+
+     <button id="townSelect" aria-haspopup="dialog" aria-describedby="townLabel"><span class="chooseLabel">町をえらぶ</span><span aria-hidden="true">∨</span></button><span id="townLabel" aria-live="polite">見ている町：浅草</span><h2 id="screenName" class="sr" tabindex="-1"></h2><button type="button" class="countTag" data-go="together" aria-describedby="example"><i data-i="friends"></i><span class="countLabel">旅人<span class="countNumber"><b data-number></b>人</span></span><span class="countSample">見本</span><i data-i="go"></i></button>
+
+   </div>
+   <p id="example"><span id="viewingTown">見ている町：浅草</span><span>見本の<wbr>データです</span></p>
+ </header>
+ <section id="trip" data-view="real" aria-label="地図" hidden>
+  <section id="stage" aria-label="今いる所と行き先">
+    <div id="atlas">
+      <div id="street-map" role="region" aria-label="地図。矢印キーで移動、プラスとマイナスで拡大縮小"></div>
+    </div>
+    <svg id="world" aria-hidden="true" preserveAspectRatio="none"></svg>
+    <div id="pins" hidden role="group" aria-label="絵の地図の行き先"></div>
+    <div id="mapHead">
+    <div class="switch" id="switcher" role="group" aria-label="地図の切り替え">
+      <button id="picture" type="button" aria-pressed="false">絵の地図</button>
+      <button id="real" type="button" aria-pressed="true" disabled>本物の地図</button>
+    </div>
+    </div>
+    <button id="self-center" type="button" hidden aria-label="自分の場所へ">自分の<br>場所へ</button>
+    <div id="tools">
+      <div id="guide" hidden role="status">
+        <p id="away"></p>
+        <button type="button" id="home" hidden>町を選ぶ</button>
+      </div>
+      <p id="privacy"></p>
+      <button id="locate" type="button" aria-describedby="bandPrivacy">
+        <span class="target"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="10.7"/><circle cx="16" cy="16" r="4" fill="currentColor"/><path d="M16 1v6m0 18v6M1 16h6m18 0h6"/></svg></span>
+        <span id="locate-text">今いる所</span>
+      </button>
+    </div>
+    <a id="credit" href="https://www.openstreetmap.org/copyright" rel="noopener noreferrer" referrerpolicy="no-referrer" target="_blank">© OpenStreetMap contributors</a>
+  </section>
+  <div id="noticeBand" aria-label="位置と地図の知らせ">    <div id="notices" role="status">
+      <p id="tiles" hidden></p>
+      <div id="fix-info" hidden>
+        <p id="measured"></p>
+        <p id="rough" hidden></p>
+      </div>
+      <div id="notice" hidden><span id="gps-wait" hidden aria-hidden="true">…</span><p id="geo-message"></p></div>
+    </div>
+<p id="nationalLocation" role="status" hidden></p><p id="bandPrivacy">位置は保存しません</p></div>
+  <footer>
+    <section id="chooser" aria-label="行き先を選ぶ">
+      <div id="filters" role="group" aria-label="カテゴリーでしぼる">
+        <div id="tabs"></div>
+        <button id="turn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4l8 8-8 8"/></svg></button>
+      </div>
+      <div class="caption">
+        <h2 id="list-title">浅草の行き先</h2>
+      </div>
+      <p id="smallWarning" role="status"></p>
+      <div id="rows" role="group" aria-roledescription="カルーセル" aria-labelledby="list-title"></div>
+      <div id="cardDestination"><span id="cardTown"></span><a id="cardMap" rel="noopener noreferrer" referrerpolicy="no-referrer" target="_blank">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15M15 6v15"/></svg>Google マップで開く
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M7 5h12v12"/></svg>
+      </a></div>
+    </section>
+    <section id="detail" hidden aria-labelledby="destination">
+      <button type="button" id="close" aria-label="札を閉じる"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"/></svg></button>
+      <div class="summary">
+        <svg id="scene" aria-hidden="true" viewBox="82 0 186 122" preserveAspectRatio="xMidYMid slice"></svg>
+        <div><h2 id="destination"></h2><p id="word"></p><p id="distance" class="meters" hidden></p></div>
+      </div>
+      <a id="map" rel="noopener noreferrer" referrerpolicy="no-referrer" target="_blank">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15M15 6v15"/></svg>Google マップで開く
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M7 5h12v12"/></svg>
+      </a>
+    </section>
+  </footer>
+  <div role="status" id="count" class="sr"></div>
+ </section>
+ <nav id="communityTabs" aria-label="共に旅するの切り替え" hidden>
+  <button type="button" data-community="friends" aria-pressed="false" aria-controls="friends">旅人</button>
+  <button type="button" data-community="board" aria-pressed="true" aria-controls="board">ボード</button>
+ </nav>
+ <section class="sheet" hidden id="friends" aria-labelledby="howMany">
+  <div id="panorama" aria-hidden="true"></div>
+  <div class="roster">
+   <h2 id="howMany">今、この町に<span>旅人 <b data-number></b> 人<small class="populationSample">見本</small></span></h2>
+   <ul id="faces" aria-live="polite"></ul>
+  </div>
+   <div class="filters" role="group" aria-label="旅人をしぼる。もう一度押すと全員を表示">
+    <button aria-pressed="false" data-filter="interest"><i data-i="camera"></i>同じ趣味</button>
+    <button aria-pressed="false" data-filter="meal"><i data-i="bowl"></i>食事を一緒に</button>
+   </div>
+   <p id="filterMsg" role="status">みんな、どんなことを書いてる？</p>
+  <div class="cta"><p id="peoplePrivacy">出すのは町の単位だけ。1人1人の場所は出しません。</p><button class="action" id="toBoard" data-go="board"><i data-i="board"></i>みんなのボードを見る<i data-i="go"></i></button></div>
+ </section>
+ <section class="sheet" hidden id="board" aria-labelledby="boardTitle">
+  <h2 id="boardTitle"><span aria-hidden="true"></span>町のホワイトボード<span aria-hidden="true"></span></h2>
+  <div class="whiteboard">
+   <div id="paper" tabindex="-1"></div>
+   <div class="tray" aria-hidden="true"><i></i><i></i><b></b></div>
+  </div>
+  <div class="cta">
+   <p id="status" role="status">付せんを押すと大きく読めます</p>
+   <button id="write" class="action"><i data-i="pencil"></i>一言書く<i data-i="go"></i></button>
+  </div>
+ </section>
+ <section id="quiz" class="sheet preparing" aria-label="当てよう" hidden>
+  <h2>当てよう</h2><p>見本のデータです</p>
+  <article class="playCard"><span class="playPicture" id="quizPicture"></span><div><strong>当てよう</strong><p>料理の絵から、旅の楽しみを当てよう。</p><b>準備中</b></div></article>
+ </section>
+ <section id="trail" class="sheet preparing" aria-label="足あと" hidden>
+  <h2>足あと</h2><p>見本のデータです</p>
+  <article class="playCard"><span class="playPicture" id="trailPicture"></span><div><strong>旅の足あと</strong><p>歩いた旅を、自分の思い出に。</p><b>準備中</b></div></article>
+ </section>
+ <dialog id="townPicker" aria-labelledby="townTitle"><header class="pickerHead"><h2 id="townTitle">町をえらぶ</h2><button class="plain" data-close>閉じる</button></header><div id="townList"></div></dialog>
+ <nav id="returnBar" aria-label="歩く画面へ" hidden><button type="button" id="again">← もどる</button><div id="carouselControls"><button type="button" id="cardPrev" aria-label="前の行き先">‹</button><div class="cardProgress"><span id="index" aria-live="polite"></span><span id="cardDots" aria-hidden="true"></span></div><button type="button" id="cardNext" aria-label="次の行き先">›</button></div></nav>
+ <div id="toast" role="status" hidden></div>
+ <dialog id="readNote" aria-label="付せんを読む">
+   <div class="readScroll"><div class="sample"><span data-town-name>浅草</span>　見本のデータです</div><div id="large"></div>
+   <button id="report" class="report">通報する</button><p id="reportMessage" role="status"></p></div>
+   <div class="pair"><button class="plain" data-close>閉じる</button><button class="action" id="reply"><i data-i="pencil"></i>一言書く</button></div>
+ </dialog>
+ <dialog id="compose" aria-labelledby="writeTitle">
+  <div class="composeScroll">
+   <div class="sample"><span data-town-name>浅草</span>　見本のデータです</div>
+   <h2 id="writeTitle"><i data-i="pencil"></i>一言書く</h2>
+   <div id="types" role="group" aria-label="付せんの種類"></div>
+   <div class="edit"><label for="message"><span data-town-name>浅草</span>のみんなへ</label><output id="length" for="message">0 / 40字</output>
+   <textarea id="message" autocomplete="off" autocorrect="off" spellcheck="false" rows="3" placeholder="わたしも、一緒に歩きたいです！"></textarea></div>
+   <label id="partySize" hidden>誘いの人数 <select id="groupSize" aria-label="誘いの人数"><option value="2">2人</option><option value="3" selected>3人</option><option value="4">4人</option></select></label>
+   <p>会う場所は、お店など、人のいる所にしましょう</p>
+   <p>自分の画面だけに貼ります。<br>閉じると消えます。</p>
+  </div>
+   <div class="pair"><button class="plain" data-close>やめる</button><button id="stick" class="action" disabled><i data-i="board"></i>板に貼る</button></div>
+ </dialog>
+</main>
+</body>
+</html>
