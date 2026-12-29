@@ -1,0 +1,116 @@
+:root{color-scheme:light;--ink:#233e56;--red:#c94f3b;--paper:#fcfaf3}*{box-sizing:border-box}html,body{margin:0;min-width:0;width:100%;height:100%;overflow:hidden}body{font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic",sans-serif;color:var(--ink);background:var(--paper)}button{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}button:focus-visible{outline:3px solid #244c69;outline-offset:4px}.sky{position:fixed;inset:0;background:radial-gradient(ellipse at 90% 12%,#ffe7c56b,transparent 37%),linear-gradient(#dceef1 0%,#eff4f0 43%,#fcfaf3 77%)}main{height:100%;max-width:600px;margin:auto;display:grid;grid-template-rows:60px auto minmax(0,1fr) 105px;padding:0 24px;position:relative;z-index:2}nav{justify-self:end;display:flex;align-items:center;align-self:center;border:1px solid #ffffffdc;border-radius:24px;background:#ffffffb5;box-shadow:0 3px 15px #516a7510;padding:0 6px;gap:2px}nav button{border:0;background:transparent;min-height:44px;font-size:14px;padding:0 9px;color:#556977}nav button[aria-pressed=true]{color:var(--ink);font-weight:650}nav span{color:#b7c1c4;font-size:14px}header{text-align:center;padding-top:3px;position:relative;z-index:3}h1{font-family:"Hiragino Mincho ProN","Yu Mincho",serif;font-size:clamp(28px,7.5vw,38px);line-height:1.45;letter-spacing:.07em;margin:0;font-weight:600}.english{color:var(--red);font-size:23px;letter-spacing:.055em;margin:5px 0 12px;font-family:Georgia,serif}.subtitle{font-size:16px;line-height:1.65;margin:0;color:#526b79;word-break:keep-all}.illustration{position:relative;width:calc(100% + 30px);margin:0 -15px;min-height:0;align-self:stretch}#landscape{height:100%;width:100%;overflow:visible}.travelers{position:absolute;left:58%;top:58%;display:flex;width:29%;height:28%;align-items:end;pointer-events:none}.traveler{width:50%;height:100%;position:relative}.actor{width:100%;height:100%;overflow:visible}.boy{animation:meet-boy 3s both}.girl{animation:meet-girl 3s both}footer{position:relative;z-index:5;text-align:center;padding:8px 0 0;align-self:end;height:105px}.start{display:flex;justify-content:center;align-items:center;gap:26px;width:100%;max-width:340px;margin:auto;height:58px;border:1px solid #ba4837;border-radius:18px;background:linear-gradient(130deg,#d8664b,#c64c38);box-shadow:0 7px 16px #ad513825,inset 0 1px #f4a68a;color:#fffdf8;font-size:20px;font-weight:600;letter-spacing:.16em}.start:hover{filter:brightness(1.04)}.start:active{transform:translateY(1px)}.start svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}#start-caption{font:14px Georgia,serif;letter-spacing:.075em;color:#6a7d88;margin:13px 0 0}#branches{position:fixed;inset:0;z-index:1;pointer-events:none}#branches svg{position:absolute;top:42px;width:116px;height:143px}.branch-left{left:-30px}.branch-right{right:-32px;transform:scaleX(-1)}#petals{position:fixed;inset:0;pointer-events:none;z-index:4}.petal{position:absolute;top:0;left:0;will-change:transform}.petal svg{display:block;width:100%;height:100%;overflow:visible}.land{fill:url(#island);stroke:#fbfcf7;stroke-width:.85;stroke-linejoin:round}.map-shadow{filter:url(#shadow)}.mountain-lines{stroke:#a9c4c9;stroke-width:1;fill:none;opacity:.23}.icon{color:#cb583f;animation:pop .65s backwards;transform-box:fill-box;transform-origin:center bottom}.leader{stroke:#bf8b74;stroke-width:.7;fill:none}.zoom-group{transform-origin:260px 243px;transition:transform .8s cubic-bezier(.33,0,.25,1),opacity .8s}.departing .zoom-group{transform:translate(-40px,30px) scale(2.8);opacity:.15}#notice{position:fixed;z-index:10;left:24px;right:24px;top:44%;max-width:400px;margin:auto;background:#fffdf6f5;border:1px solid #dde5df;border-radius:20px;box-shadow:0 10px 40px #243e5620;padding:24px;text-align:center;font-size:18px;line-height:1.7;opacity:0;visibility:hidden;transition:opacity .2s}#notice.visible{visibility:visible;opacity:1}@keyframes pop{from{opacity:0;transform:translateY(5px) scale(.65)}to{opacity:1;transform:none}}@keyframes meet-boy{0%{transform:translateX(-20px)}75%,100%{transform:translateX(0)}}@keyframes meet-girl{0%{transform:translateX(20px)}75%,100%{transform:translateX(0)}}@media(max-height:650px) and (orientation:portrait){main{grid-template-rows:55px auto minmax(0,1fr) 97px;padding:0 21px}header{padding-top:0}h1{font-size:28px}.english{font-size:21px;margin:2px 0 9px}.subtitle{font-size:16px;line-height:1.5}footer{height:97px}.start{height:56px}#start-caption{margin-top:9px}.sky{background:radial-gradient(ellipse at 90% 12%,#ffe7c56b,transparent 37%),linear-gradient(#dceef1,#fcfaf3 80%)}}@media(min-width:500px) and (orientation:landscape){main{max-width:1000px;padding:0 35px;grid-template-columns:48% 48%;column-gap:4%;grid-template-rows:60px 1fr 107px}nav{grid-column:2;grid-row:1}header{grid-column:2;grid-row:2;align-self:center}h1{font-size:30px}.english{font-size:23px;margin:4px 0 10px}.subtitle{font-size:16px}.illustration{grid-column:1;grid-row:1/4;width:100%;margin:0;padding:8px 0}footer{grid-column:2;grid-row:3;height:107px}#branches svg{top:12px;width:105px}#notice{top:30%}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.petal:nth-child(n+5){display:none}}
+
+/* Content determines the rows; the picture yields space before the controls do. */
+:root{--safe-top:env(safe-area-inset-top,0px);--safe-right:env(safe-area-inset-right,0px);--safe-bottom:env(safe-area-inset-bottom,0px);--safe-left:env(safe-area-inset-left,0px)}
+html,body{height:auto;min-height:100%;overflow:visible;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+main{height:auto;min-height:100vh;min-height:100dvh;grid-template-rows:minmax(60px,auto) auto minmax(160px,1fr) auto;padding:var(--safe-top) calc(24px + var(--safe-right)) var(--safe-bottom) calc(24px + var(--safe-left))}
+nav{max-width:100%;flex-wrap:wrap;justify-content:center;min-width:0}nav button{padding:0 9px;overflow-wrap:anywhere}
+header,footer{min-width:0}h1{font-size:clamp(28px,7.5vw,38px);overflow-wrap:anywhere} .english{font-size:clamp(18px,5.72vw,23px);overflow-wrap:anywhere;line-height:1.4}
+.subtitle{font-size:clamp(16px,4vw,18px);color:#314957;word-break:normal;overflow-wrap:anywhere}
+html[lang=en] h1{letter-spacing:.015em}html[lang=en] .subtitle{letter-spacing:0}html[lang=en] .start{letter-spacing:.025em}
+.illustration{min-height:160px;height:100%}#landscape{position:absolute;inset:0;display:block;overflow:hidden}
+footer{height:auto;min-height:105px;padding:8px 0 12px;align-self:stretch}
+.start{height:auto;min-height:58px;padding:12px 18px;gap:clamp(12px,5vw,26px);font-size:clamp(18px,5vw,20px);line-height:1.4;letter-spacing:.12em}
+#start-label{min-width:0;overflow-wrap:anywhere}.start svg{flex:0 0 23px}#start-caption{line-height:1.5;overflow-wrap:anywhere}
+#notice{max-height:calc(100vh - 48px - var(--safe-top) - var(--safe-bottom));max-height:calc(100dvh - 48px - var(--safe-top) - var(--safe-bottom));overflow:auto;overflow-wrap:anywhere;left:calc(24px + var(--safe-left));right:calc(24px + var(--safe-right));top:50%;transform:translateY(-50%)}
+@media(max-height:650px) and (orientation:portrait){main{grid-template-rows:minmax(55px,auto) auto minmax(160px,1fr) auto;padding-left:calc(21px + var(--safe-left));padding-right:calc(21px + var(--safe-right))}h1{font-size:28px}.english{font-size:21px}footer{height:auto;min-height:97px}.start{height:auto;min-height:56px}}
+@media(min-width:500px) and (orientation:landscape){main{grid-template-columns:minmax(0,48fr) minmax(0,48fr);grid-template-rows:minmax(60px,auto) auto auto;column-gap:4%;padding-left:calc(35px + var(--safe-left));padding-right:calc(35px + var(--safe-right))}h1{font-size:30px}.english{font-size:23px}footer{height:auto;min-height:107px}.illustration{min-height:160px}#landscape{inset:8px 0;height:calc(100% - 16px)}#notice{top:50%}}
+
+h1,.english,.subtitle{text-wrap:balance;word-break:normal;overflow-wrap:normal}
+.phrase{display:inline-block;white-space:nowrap}
+.subtitle{background:transparent;color:#102a3a}
+.branch-left{left:calc(-30px - var(--branch-shift,0px))}
+.branch-right{right:calc(-32px - var(--branch-shift,0px))}
+
+/* 05: content remains in flow, including the two symmetric edge branches. */
+:root{--gutter:clamp(8px,calc(100vw - 212px),24px)}
+html,body{min-width:0;overflow-x:clip}
+main{padding-left:calc(var(--gutter) + var(--safe-left));padding-right:calc(var(--gutter) + var(--safe-right))}
+nav{position:relative;z-index:6;overflow-wrap:normal}nav button{overflow-wrap:normal;white-space:nowrap;max-width:100%}
+#branches{position:absolute;inset:-18px calc(-1 * var(--gutter)) auto;height:143px;z-index:-1;overflow:clip}
+#branches svg{top:18px;width:var(--gutter);height:calc(var(--gutter) * 190 / 150)}
+#branches .branch-left{left:0;right:auto}
+#branches .branch-right{right:0;left:auto;transform:scaleX(-1)}
+/* Each complete branch fits in its own edge lane, outside every text box. */
+header{isolation:isolate}
+#landscape{overflow:visible}
+.illustration{z-index:0;isolation:isolate}
+.departing .zoom-group{opacity:0;transition:transform .8s cubic-bezier(.33,0,.25,1),opacity .7s linear}
+.start{overflow-wrap:normal}#start-label,#start-caption{overflow-wrap:normal;word-break:normal;text-wrap:balance}
+#notice{background:#fffdf6;left:calc(12px + var(--safe-left));right:calc(12px + var(--safe-right));padding:clamp(12px,4vw,24px);overflow-wrap:normal;word-break:normal;text-wrap:balance}
+#notice .notice-phrase{display:inline-block;white-space:pre}
+@media(max-height:650px) and (orientation:portrait){:root{--gutter:clamp(8px,calc(100vw - 212px),21px)}}
+@media(max-width:280px){header{padding-top:34px}#branches{top:0}#branches svg{top:0;width:26px;height:33px}}
+@media(max-width:240px){h1{letter-spacing:.015em}}
+@media(min-width:500px) and (orientation:landscape){:root{--gutter:35px}#branches{top:-18px}}
+
+/* The title pair bounds the branches vertically and defines their shared lanes. */
+header{container-type:inline-size}
+.title-group{position:relative;display:flow-root;width:fit-content;max-width:100%;margin-inline:auto;--branch-lane:clamp(var(--gutter),calc((100cqi - 100%) / 2 + var(--gutter)),86px)}
+#branches{position:absolute;inset:-18px 0 0;height:auto;overflow:visible;clip-path:inset(0 calc((100% - 100cqi) / 2 - var(--gutter)) 0)}
+#branches svg{top:0;height:min(100%,143px);width:auto;aspect-ratio:150 / 190;clip-path:none}
+#branches .branch-left{left:auto;right:calc(100% + max(0px,calc((100cqi - 100%) / 2 + var(--gutter) - 86px)))}
+#branches .branch-right{right:auto;left:calc(100% + max(0px,calc((100cqi - 100%) / 2 + var(--gutter) - 86px)));transform:scaleX(-1)}
+@media(max-width:320px){header{padding-top:34px}#branches{top:-34px;bottom:auto;height:33px;left:calc((100% - 100cqi) / 2 - var(--gutter));right:calc((100% - 100cqi) / 2 - var(--gutter));clip-path:none;overflow:clip}#branches svg{height:33px;width:auto}#branches .branch-left{left:0;right:auto}#branches .branch-right{right:0;left:auto}}
+
+/* 08 A/D: keep the inherited portrait size, with each root at or outside
+   the viewport. In two columns, the complete branch fits its own lane. */
+html,*,*::before,*::after{touch-action:manipulation}
+:root{--red:#ab3c2b}
+#start-caption{color:#5b707c}
+.start{background:linear-gradient(130deg,#b94a35,#ac3e2c);border-color:#a63d2d}
+#branches{left:calc((100% - 100vw) / 2);right:calc((100% - 100vw) / 2);clip-path:none;overflow:visible}
+#branches svg{overflow:visible}
+#branches .branch-left{right:auto;left:min(0px,calc(var(--branch-lane-px,24px) - var(--branch-width,112.895px)))}
+#branches .branch-right{left:auto;right:min(0px,calc(var(--branch-lane-px,24px) - var(--branch-width,112.895px)))}
+@media(max-width:320px){#branches .branch-left{left:0}#branches .branch-right{right:0}}
+@media(min-width:500px) and (orientation:landscape){
+ #branches{left:calc((100% - 100cqi) / 2 - var(--gutter));right:calc((100% - 100cqi) / 2 - var(--gutter));clip-path:none;overflow:visible}
+ #branches svg{height:min(100%,143px,var(--landscape-branch-height,28px));width:auto}
+ #branches .branch-left{left:8px;right:auto}
+ #branches .branch-right{right:8px;left:auto}
+}
+/* Mask belongs to the stationary parent; zooming never moves its fade
+   through the title. The map stays invisible throughout its return. */
+.departing .zoom-mask,.returning .zoom-mask{mask:url(#title-fade)}
+.returning .zoom-group{transform:none;opacity:0;transition:transform .8s cubic-bezier(.33,0,.25,1),opacity 0s}
+.arriving .zoom-group{transform:none;opacity:1;transition:opacity .7s linear}
+#notice .notice-sentence{display:block;white-space:normal;word-break:normal;overflow-wrap:normal;text-wrap:balance}
+#notice .notice-word{display:inline-block;white-space:nowrap}
+@supports not (width:1cqi){
+ header{container-type:normal}
+ .title-group{position:static}
+ #branches{inset:-30px calc(-1 * var(--gutter)) auto;height:28px;overflow:visible;clip-path:none}
+ #branches svg{height:28px;width:22px;top:0}
+ #branches .branch-left{left:0;right:auto}
+ #branches .branch-right{right:0;left:auto}
+ header{padding-top:34px}
+ @media(min-width:500px) and (orientation:landscape){#branches{top:0}#branches .branch-left{left:8px}#branches .branch-right{right:8px}}
+}
+/* The newly required 500px landscape case needs 5px less outer padding
+   so the inherited Japanese phrase units still fit at the Aka text scale. */
+@media(min-width:500px) and (max-width:567px) and (orientation:landscape){:root{--gutter:30px}main{padding-left:calc(30px + var(--safe-left));padding-right:calc(30px + var(--safe-right))}}
+/* 500px: preserve phrase units in the new landscape test range. */
+@media(min-width:500px) and (max-width:567px) and (orientation:landscape){h1{letter-spacing:.015em}.subtitle{font-size:16px}}
+
+/* 09 A: fade the complete scene before the notice; keep its layout in flow.
+   Inert and aria-hidden are controlled with the same departure/return state. */
+main > *{transition:opacity .2s linear}
+main.notice-away{pointer-events:none;visibility:hidden;transition:visibility 0s .2s}
+main.notice-away > *{opacity:0}
+/* 09 B: main must not trap its text beneath the fixed petal layer. */
+main{z-index:auto}
+nav,header,footer{z-index:5}
+
+/* 10 C: preserve the original rows until the caption crosses the safe edge. */
+@media (orientation:portrait){
+ main.short{grid-template-rows:minmax(60px,auto) auto minmax(100px,1fr) var(--foot-row,auto)}
+ @media(max-height:650px){main.short{grid-template-rows:minmax(55px,auto) auto minmax(100px,1fr) var(--foot-row,auto)}}
+ main.short .illustration{min-height:100px}
+ main.trim footer{margin-bottom:-12px}
+ main.docked footer{
+  position:fixed;bottom:var(--safe-bottom);left:calc(var(--safe-left) + var(--gutter));right:calc(var(--safe-right) + var(--gutter));
+  max-width:calc(600px - 2 * var(--gutter) - var(--safe-left) - var(--safe-right));margin:auto;background:var(--paper)
+ }
+ main.docked footer::before{content:"";position:absolute;inset:calc(-1 * var(--cover,0px)) -100vw calc(-1 * var(--safe-bottom));background:var(--paper);z-index:-1;pointer-events:none}
+}
