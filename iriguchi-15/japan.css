@@ -1,0 +1,5 @@
+@keyframes pop{from{opacity:0;transform:translateY(5px) scale(.65)}to{opacity:1;transform:none}}@keyframes meet-boy{0%{transform:translateX(-20px)}75%,100%{transform:translateX(0)}}@keyframes meet-girl{0%{transform:translateX(20px)}75%,100%{transform:translateX(0)}}
+.zoom-group{transform-origin:221.46px 260.45px;transition:transform .8s cubic-bezier(.33,0,.25,1)}
+.departing .zoom-group{transform:translate(-21.46px,-35.45px) scale(2.8)}
+.departing .zoom-mask{mask:url(#title-fade)}
+@media(prefers-reduced-motion:reduce){.departing .zoom-group{transform:none}}

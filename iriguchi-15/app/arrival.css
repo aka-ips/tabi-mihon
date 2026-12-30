@@ -1,0 +1,64 @@
+/* During selection, reserve the text first. The two drawings share what is left. */
+.brandSlot{display:contents}
+#app[data-screen=start] #start{
+ display:flex;flex-direction:column;min-height:0;overflow:auto;
+ padding-bottom:max(12px,env(safe-area-inset-bottom));--space:12px
+}
+#start:not(.walking) .brandSlot{
+ display:block;flex:none;min-height:var(--title-top);
+ --edge:max(12px,min(4vw,2.7vh));
+ padding:max(var(--edge),env(safe-area-inset-top)) var(--edge) 0;z-index:5
+}
+#start:not(.walking) #intro,#start:not(.walking) #welcome,
+#start:not(.walking) #travelers,#start:not(.walking) .traveler,
+#start:not(.walking) .pick,#start:not(.walking) #adult{
+ position:relative;inset:auto;transform:none
+}
+#start:not(.walking) #welcome{flex:none;z-index:4}
+#languageNote:not([hidden]){margin-bottom:max(0px,calc(var(--title-width)*155/706 - 2.5em))}
+#languageNote:not([hidden])+h1{display:none}
+#start:not(.walking) #travelers{
+ display:flex;flex:1 0 0;min-height:calc(var(--bh) + var(--gap) + 48px);
+ justify-content:space-evenly;align-items:stretch;padding-inline:3%
+}
+#start:not(.walking) .traveler{display:flex;align-items:flex-end;width:50%;height:auto;min-width:0}
+#start:not(.walking) .pick{
+ max-height:100%;justify-content:flex-end;pointer-events:auto
+}
+#start:not(.walking) .actor{
+ width:min(100%,calc(var(--actor-width) * var(--art-scale,1)));min-height:0;flex:0 1 auto;pointer-events:auto;cursor:pointer
+}
+#start:not(.walking) .choice{
+ flex:none;width:max-content;pointer-events:auto;min-height:calc(1.3em + 8px)
+}
+#start:not(.walking) #adult{flex:none;margin:var(--space) auto 0}
+#start.compact .choice{min-width:0;padding-inline:.45em;gap:.32em;letter-spacing:.02em}
+#start.compact .choice svg{width:.85em;height:.85em}
+#start.tight .choice{padding-inline:.23em;gap:.15em;letter-spacing:0}
+#start.tight .choice svg{width:.65em;height:.65em}
+#app[data-screen=start] #start.stack #travelers{flex-direction:column;min-height:calc(2 * var(--bh) + 20px);gap:10px}
+#start.stack .traveler{width:100%;height:0;flex:1}
+#start.stack .pick{height:100%;flex-direction:row;justify-content:center;gap:8px}
+#start.stack .actor{width:min(24%,var(--actor-width));height:100%}
+#start.stack .choice{margin-top:0}
+#start:not(.walking) #streetRow{
+ transform-origin:50% var(--ground,65%);scale:var(--art-scale,1)
+}
+@media(max-height:540px){
+ #app[data-screen=start] #start{padding-bottom:max(3px,env(safe-area-inset-bottom));--space:9px}
+ #start:not(.walking) #adult{padding:2px 4px;font-size:14px;line-height:1.15;width:98%}
+ #start:not(.walking) .brandSlot{padding-top:max(5px,env(safe-area-inset-top))}
+}
+@media(max-height:375px){
+ #start:not(.walking) .brandSlot,#start:not(.walking) #welcome h1{display:none}
+ #start:not(.walking) #languageNote{margin-bottom:0}
+ #start:not(.walking) .choice{margin-top:4px}
+}
+
+.tripPhrase{display:inline-block;white-space:nowrap}
+.dialogShade{position:fixed;inset:0;background:#10334eb5;touch-action:none}
+.dialogShade[hidden],dialog.dialogFallback:not([open]){display:none!important}
+dialog.dialogFallback[open]{display:block;position:fixed;inset:50% auto auto 50%;transform:translate(-50%,-50%);margin:0;max-height:calc(100vh - 24px)}
+
+/* Keep enlarged labels inside the fallback dialog choices. */
+dialog.dialogFallback #types button{white-space:normal;overflow-wrap:anywhere;min-width:0}

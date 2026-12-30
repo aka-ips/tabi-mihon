@@ -1,0 +1,275 @@
+/* GPS: 既存画面を継承し、地図と現在地を優先する。 */
+#gpsHelp{position:absolute;inset:6px;z-index:30;background:#fff;border:2px solid #1673c9;border-radius:16px;padding:12px;overflow:auto;overscroll-behavior:contain;box-shadow:0 4px 18px #123e5940;font-size:16px;line-height:1.5}
+#gpsHelp h2{font-size:20px;line-height:1.4;margin:0 0 10px}
+#gpsHelp p{white-space:pre-wrap;margin-bottom:8px}
+#gpsHelp button,#gpsHelp summary{min-height:44px;font-size:16px;padding:8px;border-radius:10px;background:#e7f3ff;display:block;text-align:left;cursor:pointer}
+#gpsHelp .gpsActions{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+#gpsHelp #gpsRetry{background:#076fb4;color:#fff}
+#gpsHelp #gpsDiagnostic{font:500 13px/1.6 system-ui;white-space:pre-wrap;overflow-wrap:anywhere;user-select:text}
+#gpsCopyFallback{width:100%;height:120px;font-size:16px;user-select:text}
+#gpsHelpOpen{position:absolute;right:2px;top:2px;min-height:44px;padding:0 6px;background:#fff;border:1px solid #1673c9;border-radius:10px;font-size:16px}
+#noticeBand:has(#gpsHelpOpen:not([hidden])) #notices{width:calc(100% - 122px)}
+#noticeBand:has(#gpsHelpOpen:not([hidden])) #bandPrivacy{right:122px}
+#noticeBand #notice{height:auto;max-height:44px}
+#noticeBand #geo-message{font-size:16px;line-height:21px}
+#self-center{position:absolute;right:8px;bottom:min(150px,calc(100% - 64px));width:56px;height:56px;z-index:8;border:3px solid #fff;background:#0877d4;color:white;border-radius:50%;font-size:16px;line-height:1.1;box-shadow:0 2px 8px #123e5960}
+.gps{z-index:10000!important}
+.gps:before,.gps:after{width:28px;height:28px;left:-14px;top:-14px;background:#0877e5;border-radius:50%;animation:none}
+.gps:after{border:3px solid white;background:#0877e5;box-shadow:0 1px 6px #123e5970}
+.gps:before{display:none}
+.gps .person{position:absolute;left:-5px;top:-10px;width:10px;height:10px;z-index:2;background:white;border-radius:50%;font-size:0}
+.gps .person:after{content:'';position:absolute;left:-2px;top:10px;width:14px;height:9px;border-radius:8px 8px 3px 3px;background:white}
+.gps .ring{position:absolute;left:-18px;top:-18px;width:36px;height:36px;border:2px solid #0877e5;border-radius:50%;animation:gpsRing 3s ease-out infinite;pointer-events:none}
+.gps .ring:last-child{animation-delay:1.5s}
+@keyframes gpsRing{0%{transform:scale(1);opacity:.7}100%{transform:scale(2);opacity:0}}
+.gps span{width:max-content;min-width:72px;padding:0 10px;font-size:16px;font-weight:900;color:#0655a2}
+.gps-focus .geo-pin,.gps-focus .placeClusterRoot,.gps-focus .townMarker{opacity:.3}
+.placeClusterRoot{pointer-events:auto}
+.placeCluster{position:absolute;left:-22px;top:-22px;width:44px;height:44px;background:#fff1d5;color:#143e59;border:3px solid #de7b28;border-radius:50%;font-size:18px;box-shadow:0 2px 4px #123e5940}
+@media(prefers-reduced-motion:reduce){.gps .ring{animation:none;opacity:.35}.gps .ring:last-child{transform:scale(1.7)}}
+@media(orientation:portrait){
+ #app[data-screen=map]{grid-template-rows:auto minmax(0,1fr)}
+ #app[data-screen=map] #townbar{padding:2px 5px}
+ #app[data-screen=map] .toolbar{grid-template-columns:92px minmax(0,1fr) 88px;grid-template-rows:44px;padding:0}
+ #app[data-screen=map] #townSelect{grid-column:2;grid-row:1}
+ #app[data-screen=map] #example{position:static;margin:2px 0;font-size:16px;line-height:18px;min-height:18px}
+ #app[data-screen=map] #bar button{min-height:56px}
+ #app[data-screen=map] #trip{grid-template-rows:calc(55dvh + 1px) 48px minmax(0,1fr);overflow:hidden}
+ #trip footer{height:auto!important;min-height:120px;overflow-y:auto}
+ #trip #filters{padding:2px 6px}
+ #trip .filter,#trip #turn{min-height:44px;line-height:1.1}
+ #trip .filter .icon{height:20px}
+ #trip .caption{height:26px}
+ #trip .thumb{width:48px;height:48px}
+ #trip .copy strong,#trip .copy .word{font-size:16px}
+}
+@media(orientation:portrait) and (max-width:330px){#app[data-screen=map] #trip{grid-template-rows:calc(45dvh + 1px) 48px minmax(0,1fr)}}
+/* 粗い位置でも自分の印と戻るボタンを札で覆わない。詳細は札内で縦送り。 */
+
+/* 町札は二行の実寸を確保し、見本の案内を別の段に置く。 */
+#app[data-screen=map] #townbar{padding:2px 5px}
+#app[data-screen=map] .toolbar{grid-template-columns:76px minmax(0,1fr) 64px;grid-template-rows:minmax(44px,auto);gap:2px;padding:0}
+#app[data-screen=map] .toolbar .countTag{min-width:64px;padding-inline:0;gap:0}
+#app[data-screen=map] #townSelect{grid-column:2;grid-row:1;min-height:44px;height:auto;max-width:100%;padding:0;gap:0}
+#app[data-screen=map] #townSelect>span:last-child{display:none}
+#app[data-screen=map] #townLabel{max-width:100%;line-height:19px}
+#app[data-screen=map] #townLabel .labelName,#app[data-screen=map] #townLabel .labelWard{display:block;white-space:normal;word-break:normal;overflow-wrap:normal;font-size:16px;line-height:19px}
+#app[data-screen=map] #townLabel.far .labelWard{white-space:nowrap;letter-spacing:-.04em}
+#app[data-screen=map] #example{position:static;min-height:18px;margin:0;line-height:18px;display:block;text-align:center}
+#app[data-screen=map] #example #viewingTown{display:none}
+#app[data-screen=map] #example>span:last-child{display:block;white-space:nowrap}
+#self-center{width:64px;height:64px;right:8px;bottom:min(110px,calc(100% - 72px));line-height:1.2}
+#stage #locate.watching{background:#fff;border:1px solid #52849d;box-shadow:0 1px 4px #123e5928;border-radius:12px;min-width:44px;min-height:44px;gap:0}
+#stage #locate.watching .target{display:none}
+#stage #locate.watching #locate-text{background:none;box-shadow:none;color:#204d65;padding:10px 8px;line-height:22px}
+#stage #locate.returning #locate-text{white-space:normal;max-width:108px;padding:4px 6px}
+#gpsHelp{position:fixed;inset:auto;top:50%;left:50%;transform:translate(-50%,-50%);width:min(580px,calc(100vw - 12px));max-height:calc(100dvh - 12px);z-index:30;padding:10px;display:flex;flex-direction:column;gap:6px;isolation:isolate}
+#gpsHelp h2{margin:0;font-size:18px}
+#gpsHelp #gpsRemedy p{display:flex;align-items:flex-start;gap:6px;margin:0;line-height:1.4}
+.remedyIcon{flex:none;width:22px;text-align:center;color:#086cb4;background:#eef7ff;border-radius:5px}
+#gpsHelp #gpsExtra:empty,#gpsHelp #gpsRemedy:empty,#gpsCopyResult:empty{display:none}
+#gpsHelp .gpsActions{order:-1;flex:none;position:sticky;top:0;z-index:1;background:white;padding:2px 0;margin:0;gap:4px}
+#gpsHelp #gpsReason{order:-2}
+#gpsHelp #gpsCopyResult{position:sticky;bottom:0;flex:none;margin:0;padding:6px;background:#e9f7e7;color:#174e2d;border:1px solid #aacb9f;border-radius:8px;z-index:2}
+#gpsHelp #gpsDetails{flex:none}
+#gpsHelp #gpsRemedy,#gpsHelp #gpsExtra{flex:none}
+#gpsHelpOpen{position:static;flex:none;min-width:112px;min-height:44px;margin-left:4px;font-size:16px;padding:0 4px;line-height:20px}
+#noticeBand{display:flex;align-items:center;padding:1px 4px;gap:0;text-align:center}
+#noticeBand:has(#gpsHelpOpen:not([hidden])) #notices{width:auto;flex:1;min-width:0}
+#noticeBand #notices{height:44px;min-width:0}
+#noticeBand #geo-message{font-size:16px;line-height:20px;overflow-wrap:anywhere;letter-spacing:-.04em}
+#noticeBand #measured{font-size:16px;letter-spacing:-.06em;line-height:20px}
+#noticeBand:has(#gpsHelpOpen:not([hidden])) #bandPrivacy{right:116px}
+#noticeBand:has(#gpsHelpOpen:not([hidden])) #rough{display:none!important}
+@media(orientation:portrait){
+ #trip footer{padding-bottom:0;min-height:0}
+ #trip #filters{padding-block:0}
+ #trip .caption{height:20px;line-height:20px}
+ #trip button.row{padding-block:2px;gap:6px}
+ #trip .copy{line-height:18px;gap:0}
+ #trip .copy strong,#trip .copy .word,#trip .copy .meters{font-size:16px;line-height:18px}
+ #trip .thumb{height:44px;width:44px}
+ #trip #cardMap{height:44px;min-height:44px}
+}
+@media(orientation:portrait) and (width:375px) and (height:553px){
+ #app[data-screen=map] #trip{grid-template-rows:calc(50dvh + 1px) 48px minmax(0,1fr)}
+ #trip button.row{padding-block:0;border-left-width:3px}
+ #trip .thumb{display:none}
+ #trip .arrow{display:none}
+ #trip .caption{height:18px;line-height:18px}
+}
+@media(orientation:landscape) and (max-height:540px){
+ #app[data-screen=map] #townbar{padding:1px 5px}
+ #app[data-screen=map] #example{display:none}
+ #self-center{bottom:49px}
+ #stage #tools{bottom:4px;left:4px;right:auto}
+ #stage #locate:not(.watching) .target{display:none}
+ #stage #locate{min-height:44px;background:white}
+ #stage #locate-text{padding:6px;line-height:22px}
+}
+
+/* 320pxで四桁の距離になっても、二行の実寸を保つ。 */
+#app[data-screen=map] .toolbar{grid-template-columns:64px minmax(0,1fr) 64px}
+#app[data-screen=map] #again{width:64px;white-space:nowrap;letter-spacing:-.05em;font-size:16px}
+#app[data-screen=map] #townLabel.far .labelWard{letter-spacing:-.06em}
+/* 理由札の操作は、地図外のカードの裏に入れない。 */
+#stage:has(#gpsHelp:not([hidden]):not([data-reason=E])){z-index:5}
+
+@media(orientation:portrait){
+ #stage:has(#locate.returning) #self-center{bottom:min(174px,calc(100% - 72px))}
+}
+
+/* 全国：遠い町は短い二行、旅人数と見本は次段。 */
+#app[data-screen=map] #townbar{position:relative;padding-bottom:20px}
+#app[data-screen=map] .toolbar{grid-template-columns:92px minmax(0,1fr);gap:4px}
+#app[data-screen=map] #again{width:92px;letter-spacing:normal}
+#app[data-screen=map] .toolbar .countTag{position:absolute;right:4px;bottom:0;min-height:20px;height:20px;padding:0 4px;line-height:20px}
+#app[data-screen=map] #example{margin-right:80px;min-height:20px;line-height:20px}
+#app[data-screen=map] #townLabel .labelWard{white-space:normal;letter-spacing:normal;overflow-wrap:anywhere}
+#app[data-screen=map] #townLabel .labelName{overflow-wrap:anywhere}
+#noticeBand.rough-location #measured{display:none}
+#noticeBand.rough-location .rough-remedy{display:block}
+@media(orientation:portrait) and (max-height:700px){#noticeBand.rough-location .rough-remedy{display:none}}
+@media(orientation:landscape){#noticeBand.rough-location .rough-remedy{display:none}}
+#gpsHelp[data-reason=E]{position:fixed;inset:auto;top:50%;left:50%;transform:translate(-50%,-50%);width:min(580px,calc(100vw - 12px));max-height:calc(100dvh - 12px);display:flex}
+#stage:has(#gpsHelp:not([hidden])){z-index:5}
+/* 全国08の部品配置を優先し、診断入口は地図上の独立した44pxボタンへ。 */
+#app[data-screen=map] #townbar{padding:2px 5px}
+#app[data-screen=map] #townbar .toolbar{grid-template-columns:minmax(0,1fr) 88px;grid-template-rows:auto}
+#app[data-screen=map] #townbar #townSelect{grid-column:1;grid-row:1;display:block;min-height:44px;height:auto;padding:2px 4px!important}
+#app[data-screen=map] #townSelect .chooseLabel{display:none}
+#app[data-screen=map] #townbar .toolbar .countTag{position:static;grid-column:2;grid-row:1;width:88px;min-height:44px;height:44px;align-self:center;margin:0;line-height:20px}
+#app[data-screen=map] #townbar #example{margin:0;min-height:18px;line-height:18px}
+#app[data-screen=map] #returnBar #again{width:140px;min-width:140px;letter-spacing:0}
+#trip #noticeBand{display:flex;flex-direction:row;height:22px;min-height:22px;max-height:22px;padding:0 4px;overflow:hidden;align-items:center}
+#trip #noticeBand #notices{height:22px;min-height:22px;width:100%;flex:1;justify-content:center}
+#trip #noticeBand #notice{min-height:0;max-height:22px}
+#trip #noticeBand #measured{white-space:nowrap}
+#trip #noticeBand #bandPrivacy,#trip #noticeBand #rough{display:none!important}
+#gpsHelpOpen{position:absolute;top:4px;right:4px;z-index:9;min-height:44px;min-width:112px;margin:0;background:white}
+#app[data-screen=map] #trip{grid-template-rows:calc(55dvh + 1px) 22px minmax(0,1fr)}
+@media(orientation:portrait) and (max-height:700px){#app[data-screen=map] #townbar #example{display:none}#trip #rows button.row{min-height:44px;padding:0 4px;gap:4px}#trip #rows .thumb{width:44px;height:44px;flex-basis:44px}#trip #cardMap{height:44px;min-height:44px}#trip #filters{height:44px;padding:0 4px}}
+@media(orientation:portrait) and (max-width:330px){#app[data-screen=map] #trip{grid-template-rows:calc(45dvh + 1px) 22px minmax(0,1fr)}}
+@media(orientation:portrait) and (width:375px) and (height:553px){#app[data-screen=map] #trip{grid-template-rows:calc(50dvh + 1px) 22px minmax(0,1fr)}}
+@media(orientation:landscape) and (max-height:540px){#app[data-screen=map] #trip{grid-template-rows:minmax(0,1fr) 22px}#gpsHelpOpen{min-width:0;width:100px;padding:0 4px}#app[data-screen=map] #townbar #example{display:none}}
+/* 小さい地図でも、戻る状態の青いボタンを上の診断入口へ重ねない。 */
+@media(orientation:portrait){#stage:has(#locate.returning) #self-center{bottom:min(174px,calc(100% - 120px))}}
+/* 375×553では52pxの戻る・送りボタンを保ち、帯の余白で5pxを返す。 */
+@media(orientation:portrait) and (width:375px) and (height:553px){#app[data-screen=map] #returnBar{box-sizing:border-box;height:60px;min-height:60px;padding:3px 2px}}
+/* 理由がある間は短い一行を帯に残す。測定時刻は印と詳細欄へ。 */
+#trip #noticeBand:has(#notice:not([hidden])) #measured{display:none}
+/* 長い縦画面はEの全文二行を帯に収める。小画面は短文＋直し方を継承。 */
+@media(orientation:portrait) and (min-height:701px){
+ #app[data-screen=map]:has(#noticeBand.rough-location) #trip{grid-template-rows:calc(55dvh + 1px) 44px minmax(0,1fr)}
+ #trip #noticeBand.rough-location{height:44px;min-height:44px;max-height:44px}
+ #trip #noticeBand.rough-location #notices{height:40px;min-height:40px}
+ #trip #noticeBand.rough-location #notice{height:auto;max-height:none}
+}
+/* 横の狭い地図では、出典を右側で折り返し、左の位置ボタンと分ける。 */
+@media(orientation:landscape) and (max-height:540px){
+ #stage #credit{box-sizing:border-box;max-width:calc(100% - 128px);min-width:0;padding:0 2px 1px;line-height:20px;white-space:normal;text-align:right}
+ #stage #locate.retry{padding-inline:4px}
+ #stage #locate.retry #locate-text{padding:0}
+}
+/* 横画面の上の余白4pxを地図へ戻し、08の縦幅を維持する。 */
+@media(orientation:landscape) and (max-height:540px){#app[data-screen=map] #townbar{padding-block:0}}
+/* 10: two header lines; each first-row action remains a separate 44px target. */
+#app #townbar .toolbar{display:grid;grid-template-columns:minmax(0,1fr) 88px;grid-template-rows:44px 20px;gap:0 4px;padding:0}
+#app #townbar{padding:0 5px}
+#app #townbar #townSelect{grid-column:1;grid-row:1;display:flex;align-items:center;justify-content:flex-start;gap:8px;min-height:44px;height:44px;padding:0 8px!important;min-width:0}
+#app #townSelect .chooseLabel{display:inline;font-size:16px;line-height:20px}
+#app #townbar #townSelect>span:last-child{display:inline;position:static;font-size:20px;line-height:20px;width:auto}
+#app #townbar .toolbar .countTag{position:static;grid-column:2;grid-row:1;width:88px;min-height:44px;height:44px;margin:0;align-self:center}
+#app #townbar #townLabel{grid-column:1/3;grid-row:2;display:block;min-width:0;width:100%;height:20px;line-height:20px;font-size:16px;text-align:left;white-space:nowrap;letter-spacing:0;overflow:visible}
+#app #townbar #townLabel span{display:inline;white-space:nowrap;line-height:20px;font-size:16px;letter-spacing:0}
+#app #townbar #townLabel span[hidden]{display:none!important}
+#app #townbar #townLabel .labelWard{display:none}
+#app #townbar #example{min-height:18px;height:18px;line-height:18px;margin:0}
+/* Compact return bar gives new Safari-height viewports the same usable map ratio. */
+#app[data-screen=map]{grid-template-rows:auto minmax(0,1fr) 46px}
+#app[data-screen=map] #returnBar{height:46px;min-height:46px;padding:1px 4px;gap:4px}
+#app[data-screen=map] #returnBar #again{height:44px;min-height:44px;width:128px;min-width:128px;flex-basis:128px;padding:0 10px;letter-spacing:0}
+#app[data-screen=map] #returnBar #carouselControls{min-width:164px;flex-basis:184px;height:44px}
+#app[data-screen=map] #returnBar #carouselControls button{height:44px;min-height:44px;width:44px;min-width:44px;flex-basis:44px}
+#app[data-screen=map] #trip #chooser{display:grid;grid-template-rows:44px minmax(54px,1fr) 44px;height:100%;min-height:0}
+#app[data-screen=map] #trip #filters{grid-row:1;height:44px;min-height:44px;padding:0 4px}
+#app[data-screen=map] #trip #rows{grid-row:2;height:100%;min-height:54px;margin:0 6px}
+#app[data-screen=map] #trip #rows button.row{height:100%;min-height:54px;padding:0 4px;gap:4px;border-radius:12px}
+#app[data-screen=map] #trip #rows .copy{overflow:visible;max-height:none}
+#app[data-screen=map] #trip #rows .copy strong,#app[data-screen=map] #trip #rows .copy .word,#app[data-screen=map] #trip #rows .copy .meters{font-size:16px;line-height:18px}
+#app[data-screen=map] #trip #rows .thumb{width:44px;height:44px;flex-basis:44px}
+#app[data-screen=map] #trip #cardMap{grid-row:3;height:44px;min-height:44px;margin:0 6px}
+#app[data-screen=map] #trip footer{min-height:0;padding:0;overflow:hidden}
+#app[data-screen=map] #trip #noticeBand{height:22px;min-height:22px;max-height:22px;overflow:visible}
+#app[data-screen=map] #trip #noticeBand #notices{height:22px;min-height:22px;position:static;transform:none;gap:0}
+#app[data-screen=map] #trip #noticeBand #bandPrivacy{display:block!important;position:static;font-size:16px;line-height:20px;white-space:nowrap;padding:0;margin:0;transform:none}
+#app[data-screen=map] #trip #noticeBand #bandPrivacy[hidden]{display:none!important}
+#trip:not(.has-position) #noticeBand:not(:has(#notice:not([hidden]))):not(:has(#tiles:not([hidden]))) #notices{display:none}
+#trip:not(.has-position) #noticeBand:has(#notice:not([hidden])) #bandPrivacy,#trip:not(.has-position) #noticeBand:has(#tiles:not([hidden])) #bandPrivacy{display:none!important}
+@media(orientation:portrait){
+ #app[data-screen=map] #trip{grid-template-rows:calc(55dvh + 1px) 22px minmax(142px,1fr)}
+ #app[data-screen=map] #trip:has(#noticeBand.rough-location){grid-template-rows:calc(55dvh + 1px) 22px minmax(142px,1fr)}
+ #app[data-screen=map] #trip #noticeBand.rough-location{height:22px;min-height:22px;max-height:22px}
+ #app[data-screen=map] #trip #noticeBand.rough-location #notices{height:22px;min-height:22px}
+ #noticeBand.rough-location .rough-remedy{display:none}
+ #stage #tools{bottom:44px}
+}
+@media(orientation:portrait) and (max-height:740px){#app #townbar #example{display:none}}
+@media(orientation:portrait) and (max-width:330px){#app[data-screen=map] #trip{grid-template-rows:calc(45dvh + 1px) 22px minmax(142px,1fr)}#app[data-screen=map] #trip:has(#noticeBand.rough-location){grid-template-rows:calc(45dvh + 1px) 22px minmax(142px,1fr)}}
+@media(orientation:portrait) and (width:375px) and (max-height:553px){#app[data-screen=map] #trip,#app[data-screen=map] #trip:has(#noticeBand.rough-location){grid-template-rows:calc(50dvh + 1px) 22px minmax(140px,1fr)}#app[data-screen=map] #trip #chooser{grid-template-rows:44px minmax(52px,1fr) 44px}#app[data-screen=map] #trip #rows,#app[data-screen=map] #trip #rows button.row{min-height:52px}#app #trip #rows .thumb{display:none}}
+@media(orientation:landscape) and (max-height:540px){
+ #app[data-screen=map] #trip{grid-template-rows:minmax(0,1fr) 22px}
+ #app[data-screen=map] #trip #chooser{grid-template-rows:44px minmax(54px,1fr) 44px}
+ #app #townbar #example{display:none}
+ #app #stage #tools{bottom:44px;left:4px;right:auto}
+ #app #stage #credit{min-height:44px;height:44px;max-width:100%;width:100%;justify-content:flex-end;align-items:flex-end;padding:0 4px;white-space:nowrap;line-height:20px}
+}
+/* Panel header and close action stay fixed; only the contents scroll. */
+#app #gpsHelp,#app #gpsHelp[data-reason=E]{position:fixed;inset:var(--gps-top,68px) 6px 6px;transform:none;margin:0 auto;width:min(580px,calc(100vw - 12px));max-height:none;z-index:40;display:flex;flex-direction:column;overflow:hidden;padding:8px;gap:4px;isolation:auto}
+#app #gpsHelp #gpsReason{order:0;flex:none;font-size:18px;line-height:1.3;margin:0}
+#app #gpsHelp .gpsActions{order:1;flex:none;position:static;margin:0;padding:0;gap:4px;display:flex}
+#app #gpsHelp .gpsActions button{min-height:44px;flex:1;padding:4px;font-size:16px;line-height:20px;text-align:center}
+#app #gpsHelp #gpsDismiss{flex:0 0 64px}
+#app #gpsHelp .gpsBody{order:2;overflow:auto;min-height:0;flex:1;overscroll-behavior:contain}
+#app #gpsHelp #gpsDetails{margin-top:4px}
+/* Notification follows the available space above the footer controls. */
+#app[data-screen=map] #toast{position:fixed;bottom:auto;top:calc(64px + 50dvh - 48px);left:6px;right:6px;z-index:15;padding:6px;max-height:44px;line-height:20px}
+#app #townbar #townSelect .chooseLabel{display:inline;font-size:16px;line-height:20px}
+#app[data-screen=map] #townbar{padding:0 5px}
+/* Without a fix, keep privacy in the band and the existing status below map controls. */
+#trip:not(.has-position) #noticeBand #bandPrivacy{display:block!important}
+#trip:not(.has-position) #noticeBand #notices{display:none}
+#app #stage>#notice{position:absolute;left:4px;right:4px;top:54px;z-index:9;width:auto;margin:0;padding:2px 4px;min-height:22px;max-height:44px;display:flex;align-items:center;justify-content:center;gap:4px;font-size:16px;line-height:20px;pointer-events:none}
+#app #stage>#notice #geo-message{font-size:16px;line-height:20px;letter-spacing:0}
+#app #townbar #townLabel .labelWard{display:inline}
+#app #townbar #townLabel .labelWard[hidden]{display:none!important}
+
+#app #townbar #townSelect>span:last-child{margin-left:8px}
+#townList .townOption{display:flex;flex-direction:column;align-items:stretch;justify-content:center;text-align:left}
+#app[data-screen=map]{grid-template-rows:auto minmax(0,1fr) 54px}
+#app[data-screen=map] #returnBar{height:54px;min-height:54px}
+#app[data-screen=map] #returnBar #again{height:52px;min-height:52px}
+#app[data-screen=map] #returnBar #carouselControls{height:52px}
+#app[data-screen=map] #returnBar #carouselControls button{height:52px;min-height:52px;width:52px;min-width:52px;flex-basis:52px}
+#cardDestination{position:relative;grid-row:3;min-height:44px;height:44px;margin:0 6px;background:var(--blue);color:white;border-radius:12px;display:grid;grid-template-rows:20px 24px;align-items:center;text-align:center}
+#cardTown{font-size:16px;line-height:20px;white-space:nowrap}
+#app[data-screen=map] #trip #cardMap{grid-row:1/3;grid-column:1;height:44px;min-height:44px;margin:0;padding-top:20px;gap:4px;border-radius:12px;font-size:16px;line-height:20px}
+#cardTown{grid-row:1;grid-column:1;pointer-events:none;z-index:1}
+#app #gpsHelp,#app #gpsHelp[data-reason=E]{bottom:auto;height:auto;max-height:calc(100dvh - var(--gps-top,68px) - 6px)}
+#app #gpsHelp .gpsBody{flex:0 1 auto}
+#app:not([data-screen=map]) #gpsHelp,#app:has(dialog[open]) #gpsHelp,#app:has(#townMapChoice:not([hidden])) #gpsHelp{display:none!important}
+@media(orientation:portrait) and (max-height:700px){
+ #app[data-screen=map] #returnBar #carouselControls button{height:44px;min-height:44px;width:44px;min-width:44px;flex-basis:44px}
+}
+@media(orientation:landscape){
+ :root{--safe-left:env(safe-area-inset-left,0px);--safe-right:env(safe-area-inset-right,0px)}
+ #app{padding-left:var(--safe-left);padding-right:var(--safe-right)}
+ #app #gpsHelp,#app #gpsHelp[data-reason=E]{left:calc(var(--safe-left) + 6px);right:calc(var(--safe-right) + 6px);width:min(580px,calc(100vw - var(--safe-left) - var(--safe-right) - 12px))}
+ dialog{max-width:calc(100vw - var(--safe-left) - var(--safe-right) - 20px)}
+}
+#cardDestination{grid-column:1/-1;min-width:0}
+@media(orientation:portrait) and (width:375px) and (max-height:553px){
+ #app[data-screen=map] #trip,#app[data-screen=map] #trip:has(#noticeBand.rough-location){grid-template-rows:calc(50dvh - 7px) 22px minmax(140px,1fr)}
+}
+#app[data-screen=map] #returnBar #carouselControls button{height:52px;min-height:52px;width:52px;min-width:52px;flex-basis:52px}
+@media(max-width:303px){#app[data-screen=map] #returnBar #carouselControls button{height:44px;min-height:44px;width:44px;min-width:44px;flex-basis:44px}}
